@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cupcake-pwa-v3';
+const CACHE_NAME = 'cupcake-pwa-v4';
 const SHELL_ASSETS = [
   './',
   './index.html',

@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:dark;
@@ -46,7 +46,7 @@ html,body{
   overflow:hidden;
   background:radial-gradient(ellipse at 50% 44%,var(--maroon-glow) 0%,var(--maroon-mid) 48%,var(--maroon-deep) 100%);
   opacity:0;
-  transition:opacity 1.4s ease;
+  transition:opacity 1.4s ease,background .9s ease;
 }
 #sanctuary.live{opacity:1}
 
@@ -333,6 +333,147 @@ html,body{
   border-radius:16px;
   border:1px solid rgba(249,235,210,.14);
   background:rgba(24,4,6,.32);
+}
+.cal-nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px;
+  margin-bottom:10px;
+  padding-bottom:8px;
+  border-bottom:1px solid rgba(249,235,210,.12);
+}
+.cal-nav-group{
+  display:flex;
+  align-items:center;
+  gap:4px;
+}
+.cal-nav-btn{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  border:1px solid rgba(249,235,210,.22);
+  background:rgba(29,5,7,.46);
+  color:var(--cream);
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:15px;
+  line-height:1;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:background .18s ease,border-color .18s ease,transform .15s ease;
+}
+.cal-nav-btn:hover{
+  background:rgba(249,235,210,.16);
+  border-color:rgba(255,248,235,.68);
+  color:var(--cream-bright);
+}
+.cal-nav-btn:active{transform:scale(.9)}
+.cal-nav-center{
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+}
+.cal-month-label{
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--cream-bright);
+  font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  font-variant-numeric:lining-nums;
+  font-size:clamp(13.5px,3.6vw,15.5px);
+  font-weight:600;
+  letter-spacing:.12em;
+  padding:2px 8px;
+  border-radius:999px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background .18s ease,border-color .18s ease;
+}
+.cal-month-label:hover,
+.cal-month-label[aria-expanded="true"]{
+  background:rgba(249,235,210,.12);
+  border-color:rgba(249,235,210,.3);
+}
+.cal-today-btn{
+  display:none;
+  border:1px solid rgba(249,235,210,.3);
+  background:rgba(249,235,210,.12);
+  color:var(--cream-bright);
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:11.5px;
+  letter-spacing:.08em;
+  padding:1px 9px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:background .18s ease,border-color .18s ease;
+}
+.cal-today-btn.show{display:inline-flex;align-items:center}
+.cal-today-btn:hover{background:var(--cream);color:#3c0810;border-color:var(--cream-bright)}
+
+/* Quick Month & Year Picker */
+.cal-picker{
+  display:none;
+  flex-direction:column;
+  gap:9px;
+  padding:6px 2px 4px;
+}
+.cal-picker.open{display:flex}
+.cal-grid-wrap.picking .cal-weekdays,
+.cal-grid-wrap.picking .cal-days{display:none}
+.cal-picker-yr{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+}
+.cal-yr-input{
+  width:84px;
+  height:30px;
+  border-radius:999px;
+  border:1px solid rgba(249,235,210,.3);
+  background:rgba(24,4,6,.56);
+  color:var(--cream-bright);
+  font-family:'Roboto',sans-serif;
+  font-size:14px;
+  font-weight:400;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+  outline:none;
+}
+.cal-yr-input:focus{border-color:var(--cream-bright)}
+.cal-picker-months{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:6px;
+}
+.cal-pick-m{
+  height:30px;
+  border-radius:10px;
+  border:1px solid rgba(249,235,210,.18);
+  background:rgba(29,5,7,.42);
+  color:rgba(249,235,210,.86);
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:13.5px;
+  letter-spacing:.06em;
+  cursor:pointer;
+  transition:all .18s ease;
+}
+.cal-pick-m:hover{
+  background:rgba(249,235,210,.16);
+  border-color:rgba(255,248,235,.55);
+  color:var(--cream-bright);
+}
+.cal-pick-m.cur{
+  border-color:rgba(249,235,210,.5);
+}
+.cal-pick-m.active{
+  background:var(--cream);
+  color:#38080f;
+  border-color:var(--cream-bright);
+  font-weight:600;
 }
 .cal-weekdays,
 .cal-days{
@@ -2635,8 +2776,8 @@ html,body{
 .td-input::placeholder{color:rgba(249,235,210,.45);font-style:italic}
 .td-input:focus{border-color:rgba(255,248,235,.68)}
 .td-select,.td-date{
-  height:32px;
-  padding:0 9px;
+  height:34px;
+  padding:0 10px;
   border-radius:999px;
   border:1px solid rgba(249,235,210,.24);
   background:rgba(24,4,6,.56);
@@ -2646,10 +2787,63 @@ html,body{
   font-size:13.5px;
   font-weight:500;
   letter-spacing:.03em;
+  line-height:32px;
+  text-align:center;
+  text-align-last:center;
   outline:none;
+  cursor:pointer;
 }
-.td-select{flex:1;min-width:0}
-.td-date{width:124px;flex-shrink:0}
+.td-select{
+  flex:1;
+  min-width:0;
+  -webkit-appearance:none;
+  -moz-appearance:none;
+  appearance:none;
+  background-image:none;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.td-select::-ms-expand{display:none}
+.td-select option{
+  background:#2b070b;
+  color:#fff8eb;
+  text-align:left;
+}
+.td-date{
+  width:126px;
+  flex-shrink:0;
+  padding:0 8px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.td-date::-webkit-date-and-time-value{
+  text-align:center;
+}
+@media (max-width:480px){
+  .td-form{padding:10px 9px;gap:8px}
+  .td-row{gap:5px}
+  .td-select,.td-date{
+    height:34px;
+    font-size:13px;
+    padding:0 7px;
+    letter-spacing:.02em;
+  }
+  .td-date{width:116px}
+  .td-add-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:0 13px;
+  }
+  .td-filter{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:5px 11px;
+  }
+}
 .td-add-btn{
   height:34px;
   padding:0 14px;
@@ -3506,6 +3700,112 @@ html,body{
   color:var(--cream);
 }
 
+
+/* =========================================================
+   BIRTHDAY & ANNIVERSARY PARTY THEMES, WRITTEN ANIMATION & CALENDAR MARKERS
+   ========================================================= */
+body.theme-birthday,
+body.theme-birthday #sanctuary{
+  background:radial-gradient(ellipse at 50% 38%,#8e1d44 0%,#520e2e 48%,#1e0414 100%) !important;
+}
+body.theme-birthday .halo{
+  background:radial-gradient(circle,rgba(255,228,168,.3) 0%,rgba(255,175,195,.14) 40%,rgba(255,215,140,0) 72%);
+}
+body.theme-birthday .arch-frame{
+  border-color:rgba(255,228,170,.72);
+  box-shadow:inset 0 0 55px rgba(255,215,150,.14),0 0 30px rgba(255,190,140,.14);
+}
+body.theme-birthday .hud-inner{
+  background:radial-gradient(ellipse at 50% 0%,rgba(126,22,60,.58),rgba(38,6,23,.48));
+  border-color:rgba(255,228,170,.42);
+}
+
+body.theme-anniversary,
+body.theme-anniversary #sanctuary{
+  background:radial-gradient(ellipse at 50% 38%,#76191b 0%,#420a12 48%,#140305 100%) !important;
+}
+body.theme-anniversary .halo{
+  background:radial-gradient(circle,rgba(255,232,165,.32) 0%,rgba(242,201,115,.14) 40%,rgba(242,201,115,0) 72%);
+}
+body.theme-anniversary .arch-frame{
+  border-color:rgba(246,211,132,.75);
+  box-shadow:inset 0 0 60px rgba(246,211,132,.15),0 0 34px rgba(246,211,132,.14);
+}
+body.theme-anniversary .hud-inner{
+  background:radial-gradient(ellipse at 50% 0%,rgba(104,20,28,.62),rgba(30,5,9,.5));
+  border-color:rgba(246,211,132,.46);
+}
+
+.cel-title.drone-badge{
+  font-size:clamp(18px,4.5vw,22px);
+  letter-spacing:.14em;
+  line-height:1.2;
+}
+
+/* Written text animation cursor */
+.cel-title.writing::after{
+  content:'|';
+  display:inline-block;
+  margin-left:3px;
+  color:#ffe9b3;
+  font-weight:300;
+  animation:penBlink .75s step-end infinite;
+}
+@keyframes penBlink{
+  0%,100%{opacity:1}
+  50%{opacity:0}
+}
+
+/* Calendar Cake (5th July) & Heart (5th Nov) Markers */
+.cal-days span.bday-day,
+.cal-days span.anni-day{
+  background:rgba(246,211,132,.22);
+  box-shadow:inset 0 0 0 1.25px rgba(255,232,168,.85);
+  font-weight:500;
+  color:#fff8eb;
+}
+.cal-days span.bday-day::before{
+  content:'🎂';
+  position:absolute;
+  top:-7px;
+  right:-5px;
+  font-size:11px;
+  line-height:1;
+}
+.cal-days span.anni-day::before{
+  content:'♥️';
+  position:absolute;
+  top:-7px;
+  right:-4px;
+  font-size:11px;
+  line-height:1;
+  color:#ff8fa3;
+}
+.cal-reminders{
+  margin-top:10px;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.cal-rem-pill{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:12.5px;
+  letter-spacing:.04em;
+  padding:4px 10px;
+  border-radius:999px;
+  border:1px solid rgba(249,235,210,.26);
+  background:rgba(24,4,6,.4);
+  color:var(--cream-bright);
+  cursor:pointer;
+  transition:background .18s ease,border-color .18s ease,transform .15s ease;
+}
+.cal-rem-pill:hover{
+  background:rgba(249,235,210,.16);
+  border-color:rgba(255,248,235,.68);
+}
+.cal-rem-pill:active{transform:scale(.95)}
+
 </style>
 </head>
 <body>
@@ -3645,11 +3945,37 @@ html,body{
       <span class="cal-big-ampm" id="calBigAmPm">AM</span>
     </div>
 
-    <div class="cal-grid-wrap">
+    <div class="cal-grid-wrap" id="calGridWrap">
+      <div class="cal-nav">
+        <div class="cal-nav-group">
+          <button type="button" class="cal-nav-btn" id="calPrevYear" aria-label="Previous year" title="Previous year">«</button>
+          <button type="button" class="cal-nav-btn" id="calPrevMonth" aria-label="Previous month" title="Previous month">‹</button>
+        </div>
+        <div class="cal-nav-center">
+          <button type="button" class="cal-month-label" id="calMonthLabel" aria-expanded="false" title="Pick month or year">DECEMBER 2026 ▾</button>
+          <button type="button" class="cal-today-btn" id="calTodayBtn">Today ↺</button>
+        </div>
+        <div class="cal-nav-group">
+          <button type="button" class="cal-nav-btn" id="calNextMonth" aria-label="Next month" title="Next month">›</button>
+          <button type="button" class="cal-nav-btn" id="calNextYear" aria-label="Next year" title="Next year">»</button>
+        </div>
+      </div>
+      <div class="cal-picker" id="calPicker" aria-hidden="true">
+        <div class="cal-picker-yr">
+          <button type="button" class="cal-nav-btn" id="calPickPrevYr" aria-label="Previous year">‹</button>
+          <input type="number" id="calPickYearInput" class="cal-yr-input" min="1900" max="2200" step="1" aria-label="Year">
+          <button type="button" class="cal-nav-btn" id="calPickNextYr" aria-label="Next year">›</button>
+        </div>
+        <div class="cal-picker-months" id="calPickerMonths"></div>
+      </div>
       <div class="cal-weekdays">
         <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
       </div>
       <div class="cal-days" id="calDays"></div>
+      <div class="cal-reminders">
+        <button type="button" class="cal-rem-pill" id="calJumpBday" title="Jump to July">🎂 5th July · Cupcake's Birthday</button>
+        <button type="button" class="cal-rem-pill" id="calJumpAnni" title="Jump to November">♥️ 5th Nov · Our Anniversary</button>
+      </div>
     </div>
 
     <div class="cal-alarm-wrap" id="calAlarmWrap">
@@ -4282,6 +4608,11 @@ const ANNI_MESSAGES = [
   'All ways and always, blessed to walk this life with you.'
 ];
 
+const BDAY_MESSAGES = [
+  'Happy Birthday to my favorite person in the whole world 🥳',
+  'May your year shine as brightly as you make my life every day ✦'
+];
+
 function ordinal(n) {
   const s = ['th', 'st', 'nd', 'rd'];
   const v = n % 100;
@@ -4290,16 +4621,21 @@ function ordinal(n) {
 
 let previewMode = (() => {
   const p = new URLSearchParams(location.search).get('preview');
-  return (p === 'month' || p === 'anniversary') ? p : null;
+  return (p === 'month' || p === 'birthday' || p === 'anniversary') ? p : null;
 })();
 
-let currentState = 'countdown'; // 'countdown' | 'month' | 'anniversary'
+let currentState = 'countdown'; // 'countdown' | 'month' | 'birthday' | 'anniversary'
+let currentMonths = 2;
 let anniMsgTimer = null;
 let anniMsgIdx = 0;
+let bdayMsgIdx = 0;
 
 function getMilestoneState(now = new Date()) {
   if (previewMode === 'month') {
     return { mode: 'month', months: 2, dateLabel: '5th JANUARY 2027' };
+  }
+  if (previewMode === 'birthday') {
+    return { mode: 'birthday', dateLabel: '5th JULY · CUPCAKE’S BIRTHDAY' };
   }
   if (previewMode === 'anniversary') {
     return { mode: 'anniversary', years: 1, dateLabel: '5th NOVEMBER 2027' };
@@ -4308,6 +4644,9 @@ function getMilestoneState(now = new Date()) {
   const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
   const monthsElapsed = (y - START_YEAR) * 12 + (m - START_MONTH);
 
+  if (m === 6 && d === 5) {
+    return { mode: 'birthday', dateLabel: `5th JULY ${y} · CUPCAKE’S BIRTHDAY` };
+  }
   if (d === 5 && monthsElapsed >= 1) {
     if (m === START_MONTH) {
       return { mode: 'anniversary', years: Math.max(1, y - START_YEAR), dateLabel: `5th NOVEMBER ${y}` };
@@ -4332,37 +4671,45 @@ function stopAnniMessages() {
   msgEl.textContent = '';
 }
 
-function startAnniMessages() {
+function startCelMessages(messages, modeKey, intervalMs) {
   stopAnniMessages();
   const msgEl = $('#celMsg');
-  anniMsgIdx = 0;
   const showNext = () => {
     msgEl.classList.remove('show');
     setTimeout(() => {
-      if (currentState !== 'anniversary') return;
-      msgEl.textContent = ANNI_MESSAGES[anniMsgIdx % ANNI_MESSAGES.length];
-      anniMsgIdx++;
+      if (currentState !== modeKey) return;
+      if (modeKey === 'birthday') {
+        msgEl.textContent = messages[bdayMsgIdx++ % messages.length];
+      } else {
+        msgEl.textContent = messages[anniMsgIdx++ % messages.length];
+      }
       msgEl.classList.add('show');
-    }, 450);
+    }, 300);
   };
   showNext();
-  anniMsgTimer = setInterval(showNext, 5400);
+  anniMsgTimer = setInterval(showNext, intervalMs);
 }
 
 function updateHUD() {
   const now = new Date();
   const st = getMilestoneState(now);
-  const changed = st.mode !== currentState;
+  const changed = st.mode !== currentState || (st.mode === 'month' && st.months !== currentMonths);
   currentState = st.mode;
+  if (st.mode === 'month' && st.months) currentMonths = st.months;
 
   const timerWrap = $('#timerWrap');
   const celWrap = $('#celWrap');
   const celTitle = $('#celTitle');
   const celSub = $('#celSub');
+  const celMsg = $('#celMsg');
+
+  document.body.classList.toggle('theme-birthday', st.mode === 'birthday');
+  document.body.classList.toggle('theme-anniversary', st.mode === 'anniversary');
 
   if (st.mode === 'countdown') {
     timerWrap.classList.remove('hidden');
     celWrap.classList.remove('active');
+    celTitle.classList.remove('writing', 'drone-badge');
     if (changed) stopAnniMessages();
 
     $('#targetDate').textContent = st.dateLabel;
@@ -4379,19 +4726,39 @@ function updateHUD() {
   } else if (st.mode === 'month') {
     timerWrap.classList.add('hidden');
     celWrap.classList.add('active');
-    if (changed) stopAnniMessages();
-    celTitle.textContent = `Happy ${ordinal(st.months)} Month My Love 🧿♥️`;
+    celTitle.classList.remove('writing');
+    celTitle.classList.add('drone-badge');
+    celTitle.textContent = '🧿♥️';
     celSub.textContent = st.dateLabel;
+    if (changed) {
+      stopAnniMessages();
+      celMsg.textContent = 'Every 5th of the month, celebrating us ✦';
+      setTimeout(() => { if (currentState === 'month') celMsg.classList.add('show'); }, 250);
+    }
+  } else if (st.mode === 'birthday') {
+    timerWrap.classList.add('hidden');
+    celWrap.classList.add('active');
+    celTitle.classList.remove('writing');
+    celTitle.classList.add('drone-badge');
+    celTitle.textContent = '🥳🥳🥳';
+    celSub.textContent = st.dateLabel;
+    if (changed) {
+      startCelMessages(BDAY_MESSAGES, 'birthday', 4800);
+    }
   } else if (st.mode === 'anniversary') {
     timerWrap.classList.add('hidden');
     celWrap.classList.add('active');
-    celTitle.textContent = 'Happy Anniversary 🧿♥️';
-    celSub.textContent = st.years > 1 ? `${ordinal(st.years)} YEAR · ${st.dateLabel}` : st.dateLabel;
-    if (changed) startAnniMessages();
+    celTitle.classList.remove('writing');
+    celTitle.classList.add('drone-badge');
+    celTitle.textContent = '🧿🧿';
+    celSub.textContent = st.years > 1 ? `${ordinal(st.years)} YEAR · ${st.dateLabel}` : `1st YEAR · ${st.dateLabel}`;
+    if (changed) {
+      startCelMessages(ANNI_MESSAGES, 'anniversary', 4500);
+    }
   }
 
   if (changed && SCENE && SCENE.setMode) {
-    SCENE.setMode(st.mode);
+    SCENE.setMode(st.mode, st.months);
   }
 }
 
@@ -4405,7 +4772,7 @@ function updateHUD() {
     tapTimer = setTimeout(() => { taps = 0; }, 550);
     if (taps >= 3) {
       taps = 0;
-      previewMode = previewMode === null ? 'month' : previewMode === 'month' ? 'anniversary' : null;
+      previewMode = previewMode === null ? 'month' : previewMode === 'month' ? 'birthday' : previewMode === 'birthday' ? 'anniversary' : null;
       updateHUD();
       if (currentState !== 'countdown') chime();
     }
@@ -4420,6 +4787,16 @@ var CALENDAR = (() => {
   const backdrop = $('#calBackdrop');
   const card = $('#calCard');
   const closeBtn = $('#calClose');
+  const gridWrap = $('#calGridWrap');
+  const monthLabelEl = $('#calMonthLabel');
+  const todayBtn = $('#calTodayBtn');
+  const pickerEl = $('#calPicker');
+  const pickYearInput = $('#calPickYearInput');
+  const pickMonthsEl = $('#calPickerMonths');
+  const _initNow = new Date();
+  let viewYear = _initNow.getFullYear();
+  let viewMonth = _initNow.getMonth();
+  let pickerOpen = false;
   let isOpen = false;
   let lastDateKey = '';
 
@@ -4588,10 +4965,56 @@ var CALENDAR = (() => {
     }
   }
 
-  function buildMonthGrid(now) {
-    const y = now.getFullYear(), m = now.getMonth(), today = now.getDate();
-    const firstDay = new Date(y, m, 1).getDay();
-    const daysInMonth = new Date(y, m + 1, 0).getDate();
+  function clampYear(y) {
+    return Math.min(2200, Math.max(1900, y));
+  }
+
+  function renderPicker() {
+    const now = new Date();
+    const curY = now.getFullYear(), curM = now.getMonth();
+    pickYearInput.value = String(viewYear);
+    const frag = document.createDocumentFragment();
+    MONTHS_SHORT.forEach((mName, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cal-pick-m'
+        + (idx === viewMonth ? ' active' : '')
+        + (viewYear === curY && idx === curM ? ' cur' : '');
+      btn.textContent = mName;
+      btn.addEventListener('click', () => {
+        viewMonth = idx;
+        setPickerOpen(false);
+        softPing(783.99);
+        buildMonthGrid(viewYear, viewMonth);
+      });
+      frag.appendChild(btn);
+    });
+    pickMonthsEl.innerHTML = '';
+    pickMonthsEl.appendChild(frag);
+  }
+
+  function setPickerOpen(flag) {
+    pickerOpen = !!flag;
+    pickerEl.classList.toggle('open', pickerOpen);
+    pickerEl.setAttribute('aria-hidden', String(!pickerOpen));
+    gridWrap.classList.toggle('picking', pickerOpen);
+    monthLabelEl.setAttribute('aria-expanded', String(pickerOpen));
+    monthLabelEl.textContent = `${MONTHS[viewMonth]} ${viewYear} ${pickerOpen ? '▴' : '▾'}`;
+    if (pickerOpen) renderPicker();
+  }
+
+  function buildMonthGrid(y = viewYear, m = viewMonth) {
+    viewYear = clampYear(y);
+    viewMonth = ((m % 12) + 12) % 12;
+    const now = new Date();
+    const isCurMonth = viewYear === now.getFullYear() && viewMonth === now.getMonth();
+    const today = now.getDate();
+
+    monthLabelEl.textContent = `${MONTHS[viewMonth]} ${viewYear} ${pickerOpen ? '▴' : '▾'}`;
+    todayBtn.classList.toggle('show', !isCurMonth);
+
+    const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
     const frag = document.createDocumentFragment();
 
     for (let i = 0; i < firstDay; i++) {
@@ -4602,10 +5025,18 @@ var CALENDAR = (() => {
     for (let d = 1; d <= daysInMonth; d++) {
       const s = document.createElement('span');
       s.textContent = d;
-      if (d === today) s.classList.add('today');
+      if (isCurMonth && d === today) s.classList.add('today');
       if (d === 5) s.classList.add('fifth');
+      if (viewMonth === 6 && d === 5) {
+        s.classList.add('bday-day');
+        s.title = "Cupcake's Birthday 🎂";
+      }
+      if (viewMonth === 10 && d === 5) {
+        s.classList.add('anni-day');
+        s.title = "Our Anniversary ♥️";
+      }
       if (PERIOD && PERIOD.getDayMarker) {
-        const mk = PERIOD.getDayMarker(y, m, d);
+        const mk = PERIOD.getDayMarker(viewYear, viewMonth, d);
         if (mk === 'period') s.classList.add('period-day');
         else if (mk === 'eve') s.classList.add('period-eve');
       }
@@ -4614,6 +5045,30 @@ var CALENDAR = (() => {
     const container = $('#calDays');
     container.innerHTML = '';
     container.appendChild(frag);
+    if (pickerOpen) renderPicker();
+  }
+
+  function shiftMonth(delta) {
+    let ny = viewYear, nm = viewMonth + delta;
+    while (nm < 0) { nm += 12; ny -= 1; }
+    while (nm > 11) { nm -= 12; ny += 1; }
+    ny = clampYear(ny);
+    softPing(delta > 0 ? 783.99 : 659.25);
+    buildMonthGrid(ny, nm);
+  }
+
+  function shiftYear(delta) {
+    const ny = clampYear(viewYear + delta);
+    if (ny === viewYear) return;
+    softPing(delta > 0 ? 880 : 587.33);
+    buildMonthGrid(ny, viewMonth);
+  }
+
+  function goToday() {
+    const now = new Date();
+    setPickerOpen(false);
+    softPing(880);
+    buildMonthGrid(now.getFullYear(), now.getMonth());
   }
 
   function updateClockAndDate() {
@@ -4641,7 +5096,11 @@ var CALENDAR = (() => {
       $('#calWeekday').textContent = WEEKDAYS[now.getDay()];
       $('#calFullDate').textContent = `${dOrd} ${mLong} ${yr}`;
       $('#calQuote').textContent = `“${getDailyQuote(now)}”`;
-      buildMonthGrid(now);
+      if (!isOpen) {
+        viewYear = now.getFullYear();
+        viewMonth = now.getMonth();
+      }
+      buildMonthGrid(viewYear, viewMonth);
     }
   }
 
@@ -4659,7 +5118,12 @@ var CALENDAR = (() => {
   function open() {
     if (isOpen) return;
     isOpen = true;
+    const now = new Date();
+    viewYear = now.getFullYear();
+    viewMonth = now.getMonth();
+    setPickerOpen(false);
     updateClockAndDate();
+    buildMonthGrid(viewYear, viewMonth);
     if (ALARM && ALARM.refreshSounds) ALARM.refreshSounds();
     softPing(783.99);
 
@@ -4715,8 +5179,62 @@ var CALENDAR = (() => {
   backdrop.addEventListener('pointerdown', e => {
     if (e.target === backdrop) close();
   });
+  $('#calPrevYear').addEventListener('click', () => shiftYear(-1));
+  $('#calNextYear').addEventListener('click', () => shiftYear(1));
+  $('#calPrevMonth').addEventListener('click', () => shiftMonth(-1));
+  $('#calNextMonth').addEventListener('click', () => shiftMonth(1));
+  todayBtn.addEventListener('click', goToday);
+  monthLabelEl.addEventListener('click', () => {
+    softPing(783.99);
+    setPickerOpen(!pickerOpen);
+  });
+  $('#calPickPrevYr').addEventListener('click', () => shiftYear(-1));
+  $('#calPickNextYr').addEventListener('click', () => shiftYear(1));
+  pickYearInput.addEventListener('change', () => {
+    const val = parseInt(pickYearInput.value, 10);
+    if (!isNaN(val)) buildMonthGrid(clampYear(val), viewMonth);
+    else pickYearInput.value = String(viewYear);
+  });
+  $('#calJumpBday').addEventListener('click', () => {
+    setPickerOpen(false);
+    softPing(880);
+    buildMonthGrid(viewYear, 6);
+  });
+  $('#calJumpAnni').addEventListener('click', () => {
+    setPickerOpen(false);
+    softPing(880);
+    buildMonthGrid(viewYear, 10);
+  });
+
+  // Swipe left/right on the calendar grid to browse months
+  let calDragX = 0, calDragY = 0, calDragging = false;
+  gridWrap.addEventListener('pointerdown', e => {
+    if (pickerOpen || e.target.closest('button, input')) return;
+    calDragging = true;
+    calDragX = e.clientX;
+    calDragY = e.clientY;
+  });
+  gridWrap.addEventListener('pointerup', e => {
+    if (!calDragging) return;
+    calDragging = false;
+    const dx = e.clientX - calDragX;
+    const dy = e.clientY - calDragY;
+    if (Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy)) {
+      shiftMonth(dx < 0 ? 1 : -1);
+    }
+  });
+  gridWrap.addEventListener('pointercancel', () => { calDragging = false; });
+
   addEventListener('keydown', e => {
-    if (e.key === 'Escape' && isOpen) close();
+    if (!isOpen) return;
+    if (e.key === 'Escape') {
+      if (pickerOpen) setPickerOpen(false);
+      else close();
+      return;
+    }
+    if (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+    if (e.key === 'ArrowLeft') shiftMonth(-1);
+    else if (e.key === 'ArrowRight') shiftMonth(1);
   });
 
   updateClockAndDate();
@@ -4847,7 +5365,7 @@ var CALENDAR = (() => {
       return getSecondPostcardMessage(now);
     },
     refreshGrid() {
-      buildMonthGrid(new Date());
+      buildMonthGrid(viewYear, viewMonth);
     },
     closeImmediate() {
       isOpen = false;
@@ -7114,10 +7632,20 @@ var SCENE = (() => {
   let ripples = [];
   let burst = [];
   let fireworks = [];
+  let rockets = [];
+  let drones = [];
+  let salvoTimers = [];
   let mode = 'countdown';
-  let fwCooldown = 0.8;
+  let monthCount = 2;
+  let fwCooldown = 0.5;
 
-  /* 3D Stardust particles */
+  const isCelMode = m => m === 'month' || m === 'birthday' || m === 'anniversary';
+
+  function clearSalvos() {
+    while (salvoTimers.length) clearTimeout(salvoTimers.pop());
+  }
+
+  /* 3D Stardust particles (used in normal countdown sanctuary mode) */
   const stars = Array.from({ length: 110 }, () => ({
     x: (Math.random() - 0.5) * 2.4,
     y: (Math.random() - 0.5) * 2.4,
@@ -7126,6 +7654,14 @@ var SCENE = (() => {
     a: 0.25 + Math.random() * 0.65,
     ph: Math.random() * Math.PI * 2,
     vy: 0.00018 + Math.random() * 0.00035
+  }));
+
+  /* Subtle twinkling sky starfield (used in drone celebration modes) */
+  const bgStars = Array.from({ length: 75 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    r: 0.6 + Math.random() * 1.4,
+    ph: Math.random() * Math.PI * 2
   }));
 
   /* 3D Octahedron vertices & edges */
@@ -7148,15 +7684,203 @@ var SCENE = (() => {
   ];
   const coreV = octV.map(([x,y,z]) => [x * 0.36, y * 0.36, z * 0.36]);
 
+  /* =========================================================
+     DRONE SWARM FORMATION ENGINE (from finalized v9 demo)
+     ========================================================= */
+  function sampleFormationPoints(eventMode) {
+    const off = document.createElement('canvas');
+    off.width = Math.max(320, Math.floor(W));
+    off.height = Math.max(320, Math.floor(H));
+    const ox = off.getContext('2d');
+
+    const isMobile = W < 540;
+    const dockEl = $('#sealDock');
+    const dockRect = dockEl ? dockEl.getBoundingClientRect() : null;
+    const dockTop = (dockRect && dockRect.top > 120) ? dockRect.top : H * 0.72;
+    const cbEl = $('#careBanner');
+    let safeTop = isMobile ? Math.max(96, H * 0.12) : Math.max(84, H * 0.11);
+    if (cbEl && cbEl.classList.contains('active')) {
+      const cbRect = cbEl.getBoundingClientRect();
+      if (cbRect && cbRect.bottom > 0) safeTop = Math.max(safeTop, cbRect.bottom + 14);
+    }
+    const safeBottom = Math.max(safeTop + 170, dockTop - 16);
+    const availH = safeBottom - safeTop;
+
+    const cx = off.width * 0.5;
+    const cy = safeTop + availH * 0.50;
+
+    ox.clearRect(0, 0, off.width, off.height);
+    ox.textAlign = 'center';
+    ox.textBaseline = 'middle';
+    ox.fillStyle = '#ffffff';
+
+    const maxTextW = off.width * (isMobile ? 0.82 : 0.72);
+    let iconBoundaryY = cy - (isMobile ? 42 : 52);
+
+    const drawIconAndText = (lines, iconType) => {
+      const baseSizeW = isMobile ? Math.min(48, Math.floor(W * 0.115)) : Math.min(76, Math.floor(W * 0.075));
+      const baseSize = Math.max(24, Math.min(baseSizeW, Math.floor(availH * 0.19)));
+      const lineGap = baseSize * 1.18;
+      const startY = cy - ((lines.length - 1) * lineGap) / 2 + Math.round(baseSize * 0.24);
+      const iconGap = Math.min(isMobile ? 86 : 108, Math.floor(availH * 0.25));
+      const iconY = Math.max(safeTop + 28, startY - iconGap);
+      iconBoundaryY = startY - baseSize * 0.68;
+
+      const iconScaleFactor = Math.min(1, availH / (isMobile ? 340 : 400));
+
+      // 1. Draw drone emblem above text
+      ox.save();
+      ox.translate(cx, iconY);
+      ox.strokeStyle = '#ffffff';
+      ox.fillStyle = '#ffffff';
+
+      if (iconType === 'cake') {
+        const s = (isMobile ? 0.82 : 1.05) * iconScaleFactor;
+        ox.scale(s, s);
+        ox.fillRect(-34, 4, 68, 22);
+        ox.fillRect(-24, -14, 48, 16);
+        [-14, 0, 14].forEach(cxPos => {
+          ox.fillRect(cxPos - 2, -28, 4, 14);
+          ox.beginPath();
+          ox.arc(cxPos, -34, 4.5, 0, Math.PI * 2);
+          ox.fill();
+        });
+      } else if (iconType === 'heart') {
+        const s = (isMobile ? 0.95 : 1.2) * iconScaleFactor;
+        ox.scale(s, s);
+        ox.beginPath();
+        ox.moveTo(0, 24);
+        ox.bezierCurveTo(-38, -2, -38, -32, -14, -32);
+        ox.bezierCurveTo(-3, -32, 0, -21, 0, -17);
+        ox.bezierCurveTo(0, -21, 3, -32, 14, -32);
+        ox.bezierCurveTo(38, -32, 38, -2, 0, 24);
+        ox.closePath();
+        ox.fill();
+      } else if (iconType === 'star') {
+        const s = (isMobile ? 0.9 : 1.15) * iconScaleFactor;
+        ox.scale(s, s);
+        ox.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const r = i % 2 === 0 ? 28 : 9;
+          const a = (i * Math.PI) / 4 - Math.PI / 2;
+          ox[i === 0 ? 'moveTo' : 'lineTo'](Math.cos(a) * r, Math.sin(a) * r);
+        }
+        ox.closePath();
+        ox.fill();
+      }
+      ox.restore();
+
+      // 2. Draw lines of text
+      lines.forEach((line, idx) => {
+        let fSize = baseSize;
+        ox.font = `700 ${fSize}px 'Montserrat', 'Roboto', sans-serif`;
+        while (ox.measureText(line).width > maxTextW && fSize > 20) {
+          fSize -= 2;
+          ox.font = `700 ${fSize}px 'Montserrat', 'Roboto', sans-serif`;
+        }
+        ox.fillText(line, cx, startY + idx * lineGap);
+      });
+    };
+
+    if (eventMode === 'birthday') {
+      drawIconAndText(['HAPPY', 'BIRTHDAY'], 'cake');
+    } else if (eventMode === 'anniversary') {
+      drawIconAndText(['HAPPY', 'ANNIVERSARY'], 'heart');
+    } else {
+      const mLabel = `${ordinal(Math.max(1, monthCount || 2)).toUpperCase()} MONTH`;
+      drawIconAndText(['HAPPY', mLabel], 'star');
+    }
+
+    const img = ox.getImageData(0, 0, off.width, off.height).data;
+    const step = isMobile ? 5 : 6;
+    const pts = [];
+
+    for (let y = 0; y < off.height; y += step) {
+      for (let x = 0; x < off.width; x += step) {
+        const alpha = img[(y * off.width + x) * 4 + 3];
+        if (alpha > 140) {
+          pts.push({
+            x,
+            y,
+            isIcon: y < iconBoundaryY
+          });
+        }
+      }
+    }
+
+    const maxDrones = isMobile ? 520 : 720;
+    if (pts.length > maxDrones) {
+      const ratio = pts.length / maxDrones;
+      const sampled = [];
+      for (let i = 0; i < maxDrones; i++) {
+        sampled.push(pts[Math.floor(i * ratio)]);
+      }
+      return sampled;
+    }
+    return pts;
+  }
+
+  function getDroneColors(eventMode, isIcon) {
+    if (eventMode === 'birthday') {
+      if (isIcon) return Math.random() < 0.45 ? '255,196,214' : '255,232,165';
+      return Math.random() < 0.7 ? '255,248,235' : '255,224,155';
+    }
+    if (eventMode === 'anniversary') {
+      if (isIcon) return Math.random() < 0.75 ? '255,130,152' : '255,218,145';
+      return Math.random() < 0.65 ? '255,246,225' : '246,208,128';
+    }
+    return Math.random() < 0.75 ? '255,248,235' : '242,213,155';
+  }
+
+  function buildDroneFormation(eventMode, launchFromBottom = true) {
+    const targets = sampleFormationPoints(eventMode);
+    for (let i = targets.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [targets[i], targets[j]] = [targets[j], targets[i]];
+    }
+
+    drones = targets.map((pt, i) => {
+      const existing = (!launchFromBottom && drones[i]) ? drones[i] : null;
+      const startX = calm ? pt.x : (existing ? existing.x : W * (0.1 + Math.random() * 0.8));
+      const startY = calm ? pt.y : (existing ? existing.y : H + 30 + Math.random() * 140);
+      return {
+        x: startX,
+        y: startY,
+        px: startX,
+        py: startY,
+        tx: pt.x,
+        ty: pt.y,
+        vx: calm ? 0 : (Math.random() - 0.5) * 1.6,
+        vy: calm ? 0 : (launchFromBottom ? -(2.4 + Math.random() * 1.6) : (Math.random() - 0.5) * 1.15),
+        size: 1.55 + Math.random() * 0.9,
+        col: getDroneColors(eventMode, pt.isIcon),
+        ph: Math.random() * Math.PI * 2,
+        delay: calm ? 0 : (launchFromBottom ? (Math.random() * 0.72) : (Math.random() * 0.30)),
+        ease: 0.017 + Math.random() * 0.007,
+        maxSpd: 5.2 + Math.random() * 1.6
+      };
+    });
+  }
+
   function resize() {
     D = Math.min(devicePixelRatio || 1, 2);
     W = innerWidth;
     H = innerHeight;
     canvas.width = Math.round(W * D);
     canvas.height = Math.round(H * D);
+    if (active && isCelMode(mode)) {
+      buildDroneFormation(mode, false);
+    }
   }
   resize();
   addEventListener('resize', resize);
+
+  // Warm up Montserrat so drone letters are razor-sharp even on quick open
+  if (document.fonts && document.fonts.load) {
+    document.fonts.load("700 48px 'Montserrat'").then(() => {
+      if (active && isCelMode(mode)) buildDroneFormation(mode, false);
+    }).catch(() => {});
+  }
 
   addEventListener('pointermove', e => {
     tx = (e.clientX / Math.max(1, W) - 0.5) * 2;
@@ -7167,13 +7891,20 @@ var SCENE = (() => {
   let noteIdx = 0;
   canvas.addEventListener('pointerdown', e => {
     if (!active) return;
-    ripples.push({ x: e.clientX, y: e.clientY, r: 6, max: Math.min(W, H) * 0.42, life: 1 });
     if (!calm) {
-      if (mode === 'anniversary') {
-        spawnFirework(e.clientX, e.clientY, true);
-      } else if (mode === 'month') {
-        spawnFirework(e.clientX, e.clientY, false);
+      if (isCelMode(mode)) {
+        launchRocket(e.clientX, e.clientY, mode !== 'month');
+        for (const d of drones) {
+          const dx = d.x - e.clientX, dy = d.y - e.clientY;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 110 && dist > 1) {
+            const push = (1 - dist / 110) * 9;
+            d.vx += (dx / dist) * push;
+            d.vy += (dy / dist) * push;
+          }
+        }
       } else {
+        ripples.push({ x: e.clientX, y: e.clientY, r: 6, max: Math.min(W, H) * 0.42, life: 1 });
         for (let i = 0; i < 16; i++) {
           const ang = (i / 16) * Math.PI * 2 + Math.random() * 0.25;
           const spd = 0.8 + Math.random() * 2.2;
@@ -7188,53 +7919,96 @@ var SCENE = (() => {
     softPing(notes[noteIdx++ % notes.length]);
   });
 
-  /* Subtle Cream & Grand Anniversary Champagne-Cream Fireworks */
-  function spawnFirework(fx, fy, grand) {
+  /* Rising Cream-Golden Firework Rocket (down-to-up with glowing trail) */
+  function launchRocket(txPos, tyPos, grand) {
     if (calm) return;
-    const x = fx != null ? fx : W * (0.18 + Math.random() * 0.64);
-    const y = fy != null ? fy : H * (0.14 + Math.random() * 0.38);
-    const count = grand ? 42 : 24;
+    const x = txPos != null ? txPos : W * (0.12 + Math.random() * 0.76);
+    const targetY = tyPos != null ? Math.min(tyPos, H * 0.55) : H * (0.12 + Math.random() * 0.30);
+    const speed = (grand ? 9.1 : 7.8) + Math.random() * 1.7;
+    rockets.push({
+      x,
+      y: H + 12,
+      vx: (Math.random() - 0.5) * 0.9,
+      vy: -speed,
+      targetY,
+      grand: !!grand,
+      trail: []
+    });
+  }
+
+  /* Subtle Cream & Grand Golden Champagne-Cream Fireworks */
+  function spawnFirework(x, y, grand) {
+    if (calm) return;
+    const count = grand ? 72 : 48;
     const palette = grand
       ? ['255,248,235', '249,235,210', '242,213,155', '255,252,244']
       : ['255,248,235', '249,235,210'];
 
-    ripples.push({ x, y, r: 4, max: grand ? 96 : 58, life: grand ? 0.7 : 0.48 });
+    ripples.push({ x, y, r: 4, max: grand ? 105 : 64, life: grand ? 0.68 : 0.48 });
 
     for (let i = 0; i < count; i++) {
       const ang = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.14;
-      const spd = (grand ? 1.8 : 1.15) + Math.random() * (grand ? 2.6 : 1.45);
+      const spd = (grand ? 1.55 : 1.15) + Math.random() * (grand ? 2.1 : 1.25);
       fireworks.push({
         x, y, px: x, py: y,
         vx: Math.cos(ang) * spd,
         vy: Math.sin(ang) * spd,
         drag: grand ? 0.968 : 0.962,
-        grav: grand ? 0.026 : 0.018,
-        r: (grand ? 1.5 : 1.15) + Math.random() * 1.1,
+        grav: grand ? 0.020 : 0.014,
+        r: (grand ? 1.55 : 1.2) + Math.random() * 1.0,
         life: 1,
-        decay: (grand ? 0.42 : 0.58) + Math.random() * 0.2,
+        decay: (grand ? 0.35 : 0.46) + Math.random() * 0.15,
         col: palette[i % palette.length],
         willow: grand
       });
     }
-
     if (grand) {
-      const inner = 18;
-      for (let i = 0; i < inner; i++) {
-        const ang = (i / inner) * Math.PI * 2;
-        const spd = 0.85 + Math.random() * 0.55;
+      for (let i = 0; i < 22; i++) {
+        const ang = (i / 22) * Math.PI * 2;
+        const spd = 0.8 + Math.random() * 0.55;
         fireworks.push({
           x, y, px: x, py: y,
           vx: Math.cos(ang) * spd,
           vy: Math.sin(ang) * spd,
-          drag: 0.96,
-          grav: 0.015,
-          r: 1.25,
+          drag: 0.962,
+          grav: 0.014,
+          r: 1.2,
           life: 1,
-          decay: 0.52,
+          decay: 0.44,
           col: '255,248,235',
           willow: false
         });
       }
+    }
+    if (fireworks.length > 2400) {
+      fireworks.splice(0, fireworks.length - 2400);
+    }
+  }
+
+  function queueRocket(delayMs, txPos, tyPos, grand, matchMode) {
+    const id = setTimeout(() => {
+      if (!active) return;
+      if (matchMode && mode !== matchMode) return;
+      if (!isCelMode(mode)) return;
+      launchRocket(txPos, tyPos, grand);
+    }, delayMs);
+    salvoTimers.push(id);
+  }
+
+  function launchOpeningSalvo(m) {
+    if (calm || !active) return;
+    if (m === 'birthday' || m === 'anniversary') {
+      launchRocket(W * 0.12, H * 0.26, true);
+      queueRocket(180, W * 0.88, H * 0.24, true, m);
+      queueRocket(360, W * 0.28, H * 0.19, true, m);
+      queueRocket(540, W * 0.72, H * 0.21, true, m);
+      queueRocket(720, W * 0.44, H * 0.16, true, m);
+      queueRocket(900, W * 0.58, H * 0.20, true, m);
+    } else if (m === 'month') {
+      launchRocket(W * 0.16, H * 0.25, false);
+      queueRocket(220, W * 0.84, H * 0.24, false, m);
+      queueRocket(440, W * 0.36, H * 0.19, false, m);
+      queueRocket(660, W * 0.64, H * 0.21, false, m);
     }
   }
 
@@ -7315,19 +8089,176 @@ var SCENE = (() => {
     if (!active) return;
 
     t += calm ? dt * 0.15 : dt;
+    const step = dt * 60;
     mx += (tx - mx) * Math.min(1, dt * 3.5);
     my += (ty - my) * Math.min(1, dt * 3.5);
 
     ctx.setTransform(D, 0, 0, D, 0, 0);
     ctx.clearRect(0, 0, W, H);
 
+    if (isCelMode(mode)) {
+      /* =====================================================
+         CELEBRATION MODE: Sky Stars + Rich Fireworks + Drones
+         ===================================================== */
+      /* 1. Twinkling night sky stars */
+      for (const s of bgStars) {
+        const tw = 0.3 + 0.45 * Math.sin(t * 1.8 + s.ph);
+        ctx.beginPath();
+        ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,248,235,${tw * 0.55})`;
+        ctx.fill();
+      }
+
+      /* 2. Periodic Rising Cream-Golden Fireworks (richer, multi-rocket salvos) */
+      if (!calm) {
+        fwCooldown -= dt;
+        if (fwCooldown <= 0) {
+          const grand = (mode === 'birthday' || mode === 'anniversary');
+          launchRocket(null, null, grand);
+          if (grand) {
+            launchRocket(null, null, true);
+            if (Math.random() < 0.80) queueRocket(200, null, null, true, mode);
+            if (Math.random() < 0.50) queueRocket(400, null, null, true, mode);
+            if (Math.random() < 0.25) queueRocket(600, null, null, true, mode);
+          } else {
+            if (Math.random() < 0.75) queueRocket(260, null, null, false, 'month');
+            if (Math.random() < 0.35) queueRocket(520, null, null, false, 'month');
+          }
+          fwCooldown = grand ? (0.80 + Math.random() * 0.55) : (1.15 + Math.random() * 0.60);
+        }
+      }
+
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.trail.push({ x: r.x, y: r.y });
+        if (r.trail.length > 16) r.trail.shift();
+        r.x += r.vx * step;
+        r.y += r.vy * step;
+        r.vy *= Math.pow(0.994, step);
+
+        for (let j = 1; j < r.trail.length; j++) {
+          const p0 = r.trail[j - 1], p1 = r.trail[j];
+          const frac = j / r.trail.length;
+          ctx.beginPath();
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+          ctx.lineWidth = (r.grand ? 2.4 : 1.7) * frac;
+          ctx.strokeStyle = `rgba(255,232,175,${frac * 0.82})`;
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, r.grand ? 2.5 : 1.9, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,248,235,0.96)';
+        ctx.fill();
+
+        if (r.y <= r.targetY || r.vy > -1.5) {
+          spawnFirework(r.x, r.y, r.grand);
+          rockets.splice(i, 1);
+        }
+      }
+
+      for (let i = fireworks.length - 1; i >= 0; i--) {
+        const f = fireworks[i];
+        f.px = f.x; f.py = f.y;
+        f.x += f.vx * step;
+        f.y += f.vy * step;
+        f.vx *= Math.pow(f.drag, step);
+        f.vy = f.vy * Math.pow(f.drag, step) + f.grav * step;
+        f.life -= dt * f.decay;
+        if (f.life <= 0) { fireworks.splice(i, 1); continue; }
+
+        const twinkle = f.willow ? (0.65 + 0.35 * Math.sin(t * 22 + i)) : 1;
+        const a = Math.max(0, f.life * twinkle);
+        ctx.beginPath();
+        ctx.moveTo(f.px, f.py);
+        ctx.lineTo(f.x, f.y);
+        ctx.lineWidth = Math.max(0.6, f.r * f.life * 0.85);
+        ctx.strokeStyle = `rgba(${f.col},${a * 0.52})`;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, Math.max(0.5, f.r * f.life), 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${f.col},${a * 0.92})`;
+        ctx.fill();
+      }
+
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.life -= dt * 0.62;
+        rp.r += (rp.max - rp.r) * Math.min(1, dt * 2.9);
+        if (rp.life <= 0) { ripples.splice(i, 1); continue; }
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.lineWidth = 1.25 * rp.life;
+        ctx.strokeStyle = `rgba(255,248,235,${rp.life * 0.45})`;
+        ctx.stroke();
+      }
+
+      /* 3. Sky Drone Swarm Formation */
+      for (const d of drones) {
+        if (d.delay > 0) {
+          d.delay -= dt;
+          continue;
+        }
+        d.px = d.x;
+        d.py = d.y;
+
+        if (!calm) {
+          const hoverX = Math.sin(t * 1.15 + d.ph) * 1.2;
+          const hoverY = Math.cos(t * 0.94 + d.ph * 1.3) * 1.35;
+          const gx = d.tx + hoverX;
+          const gy = d.ty + hoverY;
+
+          const dx = gx - d.x;
+          const dy = gy - d.y;
+          d.vx = d.vx * Math.pow(0.85, step) + dx * d.ease * step;
+          d.vy = d.vy * Math.pow(0.85, step) + dy * d.ease * step;
+
+          const curV = Math.hypot(d.vx, d.vy);
+          if (curV > d.maxSpd) {
+            const scale = d.maxSpd / curV;
+            d.vx *= scale;
+            d.vy *= scale;
+          }
+
+          d.x += d.vx * step;
+          d.y += d.vy * step;
+        }
+
+        const spd = Math.hypot(d.x - d.px, d.y - d.py);
+        const shimmer = calm ? 0.9 : (0.74 + 0.26 * Math.sin(t * 2.05 + d.ph));
+
+        if (!calm && spd > 0.85) {
+          ctx.beginPath();
+          ctx.moveTo(d.px - d.vx * 1.35, d.py - d.vy * 1.35);
+          ctx.lineTo(d.x, d.y);
+          ctx.lineWidth = d.size * 0.9;
+          ctx.strokeStyle = `rgba(${d.col},${Math.min(0.60, spd * 0.16)})`;
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.size * 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${d.col},${0.16 * shimmer})`;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${d.col},${0.95 * shimmer})`;
+        ctx.fill();
+      }
+      return;
+    }
+
+    /* =====================================================
+       NORMAL COUNTDOWN SANCTUARY: 3D Octahedron & Rings
+       ===================================================== */
     const cx = W * 0.5 + mx * 18;
     const cy = H * 0.37 + my * 14;
     const base = Math.min(W, H) * 0.22;
 
-    /* 1. Drifting 3D Cream Stardust */
     for (const s of stars) {
-      s.y -= s.vy * (dt * 60);
+      s.y -= s.vy * step;
       if (s.y < -1.25) s.y = 1.25;
       const p = rot([s.x, s.y, s.z], my * 0.14, mx * 0.18 + t * 0.04, 0);
       const pr = proj(p, base * 2.0, W * 0.5, H * 0.48, 4.6);
@@ -7340,58 +8271,12 @@ var SCENE = (() => {
       ctx.fill();
     }
 
-    /* 2. Periodic Subtle / Grand Fireworks on the 5th */
-    if (!calm && (mode === 'month' || mode === 'anniversary')) {
-      fwCooldown -= dt;
-      if (fwCooldown <= 0) {
-        if (mode === 'anniversary') {
-          spawnFirework(null, null, true);
-          if (Math.random() < 0.45) {
-            setTimeout(() => { if (active && mode === 'anniversary') spawnFirework(null, null, true); }, 360);
-          }
-          fwCooldown = 1.7 + Math.random() * 1.2;
-        } else {
-          spawnFirework(null, null, false);
-          fwCooldown = 2.6 + Math.random() * 1.6;
-        }
-      }
-    }
-
-    for (let i = fireworks.length - 1; i >= 0; i--) {
-      const f = fireworks[i];
-      f.px = f.x;
-      f.py = f.y;
-      const step = dt * 60;
-      f.x += f.vx * step;
-      f.y += f.vy * step;
-      f.vx *= Math.pow(f.drag, step);
-      f.vy = f.vy * Math.pow(f.drag, step) + f.grav * step;
-      f.life -= dt * f.decay;
-      if (f.life <= 0) { fireworks.splice(i, 1); continue; }
-
-      const twinkle = f.willow ? (0.65 + 0.35 * Math.sin(t * 22 + i)) : 1;
-      const a = Math.max(0, f.life * twinkle);
-      ctx.beginPath();
-      ctx.moveTo(f.px, f.py);
-      ctx.lineTo(f.x, f.y);
-      ctx.lineWidth = Math.max(0.6, f.r * f.life * 0.9);
-      ctx.strokeStyle = `rgba(${f.col},${a * 0.55})`;
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, Math.max(0.5, f.r * f.life), 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${f.col},${a * 0.95})`;
-      ctx.fill();
-    }
-
-    /* 3. Gyroscopic 3D Cream Sacred Geometry Rings */
     const px = my * 0.32, py = mx * 0.36;
     drawRing3D(1.52, 0.95 + px * 0.4, t * 0.16 + py * 0.4, 0.25, base, cx, cy, 0.22, 1.0, true, 6);
     drawRing3D(1.32, -0.58 + Math.sin(t * 0.28) * 0.18 + px, t * 0.24 + py, t * 0.09, base, cx, cy, 0.42, 1.25, false, 4);
     drawRing3D(1.12, 1.18 + px, -t * 0.31 + py, Math.cos(t * 0.22) * 0.2, base, cx, cy, 0.36, 1.05, false, 2);
     drawRing3D(0.92, Math.sin(t * 0.35) * 0.65 + px, t * 0.42 + py, 0.65, base, cx, cy, 0.28, 0.9, true, 0);
 
-    /* 4. Levitating 3D Cream Octahedron Sculpture */
     const bob = Math.sin(t * 1.35) * 7;
     const ocx = cx, ocy = cy + bob;
     const oAx = 0.38 + Math.sin(t * 0.5) * 0.18 + px * 0.85;
@@ -7454,7 +8339,6 @@ var SCENE = (() => {
       ctx.fill();
     }
 
-    /* 5. Interactive Cream Light Ripples */
     for (let i = ripples.length - 1; i >= 0; i--) {
       const rp = ripples[i];
       rp.life -= dt * 0.72;
@@ -7473,11 +8357,10 @@ var SCENE = (() => {
       ctx.stroke();
     }
 
-    /* 6. Tap Stardust Bursts */
     for (let i = burst.length - 1; i >= 0; i--) {
       const p = burst[i];
-      p.x += p.vx * (dt * 60);
-      p.y += p.vy * (dt * 60);
+      p.x += p.vx * step;
+      p.y += p.vy * step;
       p.vx *= 0.965;
       p.vy *= 0.965;
       p.life -= dt * 0.95;
@@ -7494,38 +8377,58 @@ var SCENE = (() => {
     start() {
       active = true;
       $('#sanctuary').classList.add('live');
-      ripples.push({ x: W * 0.5, y: H * 0.37, r: 10, max: Math.min(W, H) * 0.5, life: 1 });
-      if (mode === 'month') {
-        setTimeout(() => active && spawnFirework(W * 0.3, H * 0.25, false), 600);
-        setTimeout(() => active && spawnFirework(W * 0.72, H * 0.28, false), 1400);
-      } else if (mode === 'anniversary') {
-        setTimeout(() => active && spawnFirework(W * 0.28, H * 0.24, true), 450);
-        setTimeout(() => active && spawnFirework(W * 0.72, H * 0.24, true), 950);
-        setTimeout(() => active && spawnFirework(W * 0.5, H * 0.18, true), 1500);
+      clearSalvos();
+      if (isCelMode(mode)) {
+        buildDroneFormation(mode, true);
+        fwCooldown = 0.5;
+        launchOpeningSalvo(mode);
+      } else {
+        ripples.push({ x: W * 0.5, y: H * 0.37, r: 10, max: Math.min(W, H) * 0.5, life: 1 });
       }
     },
     stop() {
       active = false;
+      clearSalvos();
       ripples = [];
       burst = [];
       fireworks = [];
+      rockets = [];
+      drones = [];
       $('#sanctuary').classList.remove('live');
     },
-    setMode(m) {
+    setMode(m, months) {
+      const wasCel = isCelMode(mode);
+      clearSalvos();
       mode = m;
-      fwCooldown = 0.35;
-      if (active && m === 'month') {
-        spawnFirework(W * 0.32, H * 0.25, false);
-        setTimeout(() => active && mode === 'month' && spawnFirework(W * 0.68, H * 0.28, false), 650);
-      } else if (active && m === 'anniversary') {
-        spawnFirework(W * 0.28, H * 0.24, true);
-        setTimeout(() => active && mode === 'anniversary' && spawnFirework(W * 0.72, H * 0.24, true), 420);
-        setTimeout(() => active && mode === 'anniversary' && spawnFirework(W * 0.5, H * 0.18, true), 850);
+      if (months != null) monthCount = months;
+      fwCooldown = 0.5;
+      if (!active) return;
+      if (isCelMode(m)) {
+        burst = [];
+        buildDroneFormation(m, !wasCel || !drones.length);
+        launchOpeningSalvo(m);
+      } else {
+        drones = [];
+        rockets = [];
+        fireworks = [];
+        ripples = [];
+      }
+    },
+    replayDrones() {
+      if (!active || !isCelMode(mode)) return;
+      clearSalvos();
+      buildDroneFormation(mode, true);
+      const isGrand = mode !== 'month';
+      launchRocket(W * 0.14, H * 0.24, isGrand);
+      queueRocket(180, W * 0.86, H * 0.22, isGrand, mode);
+      queueRocket(360, W * 0.50, H * 0.18, isGrand, mode);
+      if (isGrand) {
+        queueRocket(540, W * 0.32, H * 0.20, true, mode);
+        queueRocket(720, W * 0.68, H * 0.21, true, mode);
       }
     }
   };
 })();
-
 updateHUD();
 setInterval(updateHUD, 1000);
 
@@ -8099,7 +9002,7 @@ var ENV_FX = (() => {
     b.classList.remove('ready');
     b.classList.add('done');
     softPing(783.99);
-    SCENE.setMode(currentState);
+    SCENE.setMode(currentState, currentMonths);
     SCENE.start();
     const later = (fn, ms) => OPENING.push(setTimeout(fn, calm ? 0 : ms));
     later(() => $('#replay').classList.add('show'), 900);
