@@ -1648,8 +1648,15 @@ html,body{
   border-color:var(--cream-bright);
 }
 .mp-pl-btn.danger{
-  padding:0 9px;
-  opacity:.8;
+  width:32px;
+  height:32px;
+  padding:0;
+  border-radius:50%;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  line-height:1;
+  opacity:.85;
 }
 
 
@@ -4146,7 +4153,7 @@ body.theme-anniversary .hud-inner{
     <div class="mp-pl-bar" id="mpPlBar" style="display:none;">
       <select id="mpPlSelect" class="mp-pl-select" aria-label="Select playlist"></select>
       <button type="button" class="mp-pl-btn" id="mpPlNew">+ New</button>
-      <button type="button" class="mp-pl-btn danger" id="mpPlDel" title="Delete playlist" aria-label="Delete playlist">✕</button>
+      <button type="button" class="mp-pl-btn danger" id="mpPlDel" title="Delete playlist" aria-label="Delete playlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
     </div>
 
     <div id="mpList" role="list">
