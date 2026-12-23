@@ -1620,7 +1620,7 @@ html,body{
   flex:1;
   min-width:0;
   height:32px;
-  padding:0 10px;
+  padding:0 12px;
   border-radius:999px;
   border:1px solid rgba(249,235,210,.26);
   background:rgba(24,4,6,.56);
@@ -1628,7 +1628,12 @@ html,body{
   font-family:'Cormorant Garamond',Georgia,serif;
   font-size:14.5px;
   outline:none;
+  -webkit-appearance:none;
+  -moz-appearance:none;
+  appearance:none;
+  background-image:none;
 }
+.mp-pl-select::-ms-expand{display:none}
 .mp-pl-btn{
   height:32px;
   padding:0 11px;
