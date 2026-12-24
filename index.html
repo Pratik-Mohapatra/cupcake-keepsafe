@@ -3321,12 +3321,18 @@ html,body{
   object-fit:cover;
 }
 .gal-tile-cap{
-  position:relative;
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
   z-index:2;
-  font-size:14px;
+  padding:22px 9px 9px;
+  background:linear-gradient(to top,rgba(20,3,6,.88) 0%,rgba(20,3,6,.52) 60%,rgba(20,3,6,0) 100%);
+  font-size:13.5px;
   font-style:italic;
+  line-height:1.25;
   color:var(--cream-bright);
-  text-shadow:0 2px 10px rgba(10,1,3,.85);
+  text-shadow:0 1px 8px rgba(10,1,3,.9);
 }
 .gal-tile-del{
   position:absolute;
@@ -9388,16 +9394,123 @@ var NAV_MENU = (() => {
     Object.keys(modals).forEach(k => { if (modals[k].open) closeModal(k); });
   });
 
-  /* Gallery (IndexedDB photos + default keepsake tiles) */
+  /* Gallery (IndexedDB + DataURL fallback + Dynamic Bijective Romantic Titles) */
   const GAL_DB = 'cupcake_gallery_db';
   const GAL_STORE = 'photos';
+  const GAL_LS_KEY = 'cupcake_gallery_ls_v1';
+  const GAL_CAP_IDX_KEY = 'cupcake_gal_cap_idx_v1';
   let galDb = null;
-  const DEFAULT_TILES = [
-    { id: 'def_1', cap: '5th Nov · Where it began', glyph: '🧿♥️' },
-    { id: 'def_2', cap: 'Miles apart, hearts aligned', glyph: '✦' },
-    { id: 'def_3', cap: 'Quiet mornings & coffee', glyph: '☕' },
-    { id: 'def_4', cap: 'All ways and always', glyph: '💍' }
-  ];
+
+  /* Bijective Non-Repetitive Romantic Photo Title Composer (4,200+ unique titles) */
+  const PHOTO_TITLE_BANK = {
+    // Template 0: 14 * 14 * 10 = 1,960 (gcd(733, 1960) === 1)
+    adjs: [
+      'Golden', 'Softest', 'Sunlit', 'Sweetest', 'Quiet', 'Radiant', 'Warmest',
+      'Timeless', 'Gentle', 'Precious', 'Velvet', 'Dreamy', 'Glowing', 'Cherished'
+    ],
+    moments: [
+      'Little Memory', 'Chapter of Us', 'Heartbeat', 'Keepsake', 'Moment Together',
+      'Piece of Heaven', 'Smile of Ours', 'Daydream', 'Forever Frame', 'Pocket of Peace',
+      'Love Story', 'Ray of Light', 'Sweet Pause', 'Treasure'
+    ],
+    tags: [
+      'Always Yours 🧿♥️', 'My Favorite Home ✦', 'Pure Magic ♥️', 'All Ways & Always 🧿',
+      'Forever Us ✦', 'My Safe Place ♥️', 'Endless Warmth 🧿', 'Still My Favorite ✦',
+      'Held in My Heart ♥️', 'Cupcake & Doodles 🧿♥️'
+    ],
+    // Template 1: 12 * 12 * 10 = 1,440 (gcd(577, 1440) === 1)
+    prefixes: [
+      'Kept Forever', 'Caught in Light', 'Saved With Love', 'My Heart Smiles',
+      'Held Close', 'A Quiet Blessing', 'Right Here With You', 'Little Proof of Love',
+      'Wrapped in Warmth', 'Every Bit of You', 'My Daily Sunshine', 'Forever Grateful'
+    ],
+    hearts: [
+      'My Favorite Peace', 'Purest Happiness', 'Where Love Lives', 'You Make Life Brighter',
+      'The Softest Feeling', 'My Sweetest Calm', 'Home in a Frame', 'All My Joy',
+      'Light of My Days', 'My Warmest Smile', 'Forever My Person', 'Love Beyond Words'
+    ],
+    syms: ['🧿♥️', '✦', '♥️', '🧿', '✨', '♥️🧿', '✦ ♥️', '🧿 ✦', '🫶🏻', '♥️✨'],
+    // Template 2: 10 * 10 * 8 = 800 (gcd(313, 800) === 1)
+    leads: [
+      'Where My Heart Rests', 'A Frame Full of', 'Painted in', 'Glowing With',
+      'Another Reason for', 'My Little World of', 'Always Choosing', 'Stealing a Moment of',
+      'Forever Wrapped in', 'Carrying This'
+    ],
+    essences: [
+      'Sweetest Warmth', 'Gentle Laughter', 'Quiet Grace', 'Soft Sunlight',
+      'Endless Affection', 'Pure Serenity', 'Golden Joy', 'Tender Love',
+      'Brightest Magic', 'Peaceful Bliss'
+    ],
+    closings: [
+      'With You 🧿♥️', 'Always ✦', 'My Love ♥️', 'Forevermore 🧿',
+      'Every Single Day ✦', 'My Pumpkin Pie ♥️', 'All Ways 🧿♥️', 'In Every Season ✦'
+    ]
+  };
+
+  function nextRomanticPhotoTitle() {
+    let idx = 0;
+    try {
+      const saved = parseInt(localStorage.getItem(GAL_CAP_IDX_KEY) || '0', 10);
+      idx = Number.isFinite(saved) && saved >= 0 ? saved : 0;
+      localStorage.setItem(GAL_CAP_IDX_KEY, String(idx + 1));
+    } catch (e) {
+      idx = Math.floor(Date.now() / 1000) % 4200;
+    }
+    const tpl = idx % 3;
+    const k = Math.floor(idx / 3);
+    const pick3 = (A, B, C, prime) => {
+      const total = A.length * B.length * C.length;
+      const n = (((k * prime) % total) + total) % total;
+      const i = n % A.length;
+      const j = Math.floor(n / A.length) % B.length;
+      const l = Math.floor(n / (A.length * B.length)) % C.length;
+      return [A[i], B[j], C[l]];
+    };
+    if (tpl === 0) {
+      const [a, b, c] = pick3(PHOTO_TITLE_BANK.adjs, PHOTO_TITLE_BANK.moments, PHOTO_TITLE_BANK.tags, 733);
+      return `${a} ${b} · ${c}`;
+    } else if (tpl === 1) {
+      const [a, b, c] = pick3(PHOTO_TITLE_BANK.prefixes, PHOTO_TITLE_BANK.hearts, PHOTO_TITLE_BANK.syms, 577);
+      return `${a}: ${b} ${c}`;
+    } else {
+      const [a, b, c] = pick3(PHOTO_TITLE_BANK.leads, PHOTO_TITLE_BANK.essences, PHOTO_TITLE_BANK.closings, 313);
+      return `${a} ${b} — ${c}`;
+    }
+  }
+
+  function fileToSafeDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('read_failed'));
+      reader.onload = () => {
+        const rawUrl = reader.result;
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const maxDim = 1280;
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            if (!w || !h) { resolve(rawUrl); return; }
+            if (w > maxDim || h > maxDim) {
+              const sc = maxDim / Math.max(w, h);
+              w = Math.round(w * sc);
+              h = Math.round(h * sc);
+            }
+            const cv = document.createElement('canvas');
+            cv.width = w;
+            cv.height = h;
+            cv.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(cv.toDataURL('image/jpeg', 0.84));
+          } catch (e) {
+            resolve(rawUrl);
+          }
+        };
+        img.onerror = () => resolve(rawUrl);
+        img.src = rawUrl;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
 
   function openGalDb() {
     return new Promise(resolve => {
@@ -9415,29 +9528,105 @@ var NAV_MENU = (() => {
     });
   }
 
-  async function getUserPhotos() {
-    if (!galDb) await openGalDb();
-    if (!galDb) return [];
-    return new Promise(resolve => {
-      try {
-        const tx = galDb.transaction(GAL_STORE, 'readonly');
-        const req = tx.objectStore(GAL_STORE).getAll();
-        req.onsuccess = () => resolve((req.result || []).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)));
-        req.onerror = () => resolve([]);
-      } catch (e) { resolve([]); }
-    });
+  function getLsPhotos() {
+    try {
+      const raw = localStorage.getItem(GAL_LS_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveLsPhotos(arr) {
+    try { localStorage.setItem(GAL_LS_KEY, JSON.stringify(arr)); } catch (e) {}
   }
 
+  async function putUserPhoto(record) {
+    if (!galDb) await openGalDb();
+    if (galDb) {
+      try {
+        await new Promise((resolve, reject) => {
+          const tx = galDb.transaction(GAL_STORE, 'readwrite');
+          tx.objectStore(GAL_STORE).put(record);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+          tx.onabort = () => reject(new Error('aborted'));
+        });
+        return;
+      } catch (e) {}
+    }
+    const ls = getLsPhotos();
+    ls.unshift(record);
+    saveLsPhotos(ls);
+  }
+
+  async function deleteUserPhoto(id) {
+    if (!galDb) await openGalDb();
+    if (galDb) {
+      try {
+        await new Promise(resolve => {
+          const tx = galDb.transaction(GAL_STORE, 'readwrite');
+          tx.objectStore(GAL_STORE).delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch (e) {}
+    }
+    const ls = getLsPhotos().filter(p => p.id !== id);
+    saveLsPhotos(ls);
+  }
+
+  async function getUserPhotos() {
+    let rows = [];
+    if (!galDb) await openGalDb();
+    if (galDb) {
+      rows = await new Promise(resolve => {
+        try {
+          const tx = galDb.transaction(GAL_STORE, 'readonly');
+          const req = tx.objectStore(GAL_STORE).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => resolve([]);
+        } catch (e) { resolve([]); }
+      });
+    }
+    const ls = getLsPhotos();
+    const seen = new Set(rows.map(r => r.id));
+    ls.forEach(item => { if (!seen.has(item.id)) rows.push(item); });
+    return rows.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  }
+
+  function showGalToast(msg) {
+    const t = $('#miniToast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(window.__galToastT);
+    window.__galToastT = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  let activeGalBlobUrls = [];
   async function renderGallery() {
     const grid = $('#galGrid');
+    if (!grid) return;
+    activeGalBlobUrls.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} });
+    activeGalBlobUrls = [];
+
     const photos = await getUserPhotos();
-    grid.innerHTML = '';
+    const frag = document.createDocumentFragment();
+    let tileIdx = 0;
+
     photos.forEach(ph => {
+      let src = ph.dataUrl || '';
+      if (!src && ph.blob) {
+        try {
+          src = URL.createObjectURL(ph.blob);
+          activeGalBlobUrls.push(src);
+        } catch (e) {}
+      }
+      if (!src) return;
       const tile = document.createElement('div');
       tile.className = 'gal-tile';
-      const url = URL.createObjectURL(ph.blob);
+      tile.style.animationDelay = `${tileIdx++ * 55}ms`;
       const img = document.createElement('img');
-      img.src = url;
+      img.src = src;
       img.alt = ph.caption || 'Memory';
       const cap = document.createElement('div');
       cap.className = 'gal-tile-cap';
@@ -9445,47 +9634,75 @@ var NAV_MENU = (() => {
       const del = document.createElement('button');
       del.type = 'button';
       del.className = 'gal-tile-del';
+      del.setAttribute('aria-label', 'Delete photo');
       del.textContent = '✕';
       del.addEventListener('click', async e => {
         e.stopPropagation();
-        if (!galDb) return;
-        const tx = galDb.transaction(GAL_STORE, 'readwrite');
-        tx.objectStore(GAL_STORE).delete(ph.id);
-        tx.oncomplete = () => renderGallery();
+        await deleteUserPhoto(ph.id);
+        renderGallery();
       });
       tile.append(img, cap, del);
       tile.addEventListener('click', () => {
-        $('#galLbImg').src = url;
+        $('#galLbImg').src = src;
         $('#galLbCap').textContent = ph.caption || 'Keepsake';
         $('#galLightbox').classList.add('open');
       });
-      grid.appendChild(tile);
+      frag.appendChild(tile);
     });
-    DEFAULT_TILES.forEach(dt => {
+
+    const embedded = Array.isArray(window.__GALLERY_PHOTOS) ? [...window.__GALLERY_PHOTOS] : [];
+    for (let i = embedded.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [embedded[i], embedded[j]] = [embedded[j], embedded[i]];
+    }
+    embedded.forEach(ph => {
       const tile = document.createElement('div');
       tile.className = 'gal-tile';
-      tile.innerHTML = `<div style="font-size:28px;margin-bottom:6px">${dt.glyph}</div><div class="gal-tile-cap">${dt.cap}</div>`;
-      grid.appendChild(tile);
+      tile.style.animationDelay = `${tileIdx++ * 55}ms`;
+      const img = document.createElement('img');
+      img.src = ph.src;
+      img.alt = ph.cap;
+      const cap = document.createElement('div');
+      cap.className = 'gal-tile-cap';
+      cap.textContent = ph.cap;
+      tile.append(img, cap);
+      tile.addEventListener('click', () => {
+        $('#galLbImg').src = ph.src;
+        $('#galLbCap').textContent = ph.cap;
+        $('#galLightbox').classList.add('open');
+      });
+      frag.appendChild(tile);
     });
+
+    grid.innerHTML = '';
+    grid.appendChild(frag);
   }
+  window.__renderKeepsakeGallery = renderGallery;
 
   $('#galAddBtn').addEventListener('click', () => $('#galFileInput').click());
   $('#galFileInput').addEventListener('change', async () => {
     const files = [...($('#galFileInput').files || [])];
-    if (!files.length) return;
-    if (!galDb) await openGalDb();
-    for (const f of files) {
-      if (!galDb) break;
-      const tx = galDb.transaction(GAL_STORE, 'readwrite');
-      tx.objectStore(GAL_STORE).put({
-        id: 'ph_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        caption: f.name.replace(/\.[^/.]+$/, ''),
-        blob: f,
-        createdAt: Date.now()
-      });
-    }
     $('#galFileInput').value = '';
-    renderGallery();
+    if (!files.length) return;
+    let lastTitle = '';
+    for (const f of files) {
+      try {
+        const dataUrl = await fileToSafeDataUrl(f);
+        const title = nextRomanticPhotoTitle();
+        lastTitle = title;
+        await putUserPhoto({
+          id: 'ph_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          caption: title,
+          dataUrl,
+          createdAt: Date.now()
+        });
+      } catch (e) {}
+    }
+    await renderGallery();
+    if (typeof softPing === 'function') softPing(880);
+    if (lastTitle) {
+      showGalToast(files.length > 1 ? `Added ${files.length} memories ✦` : `Added: “${lastTitle}”`);
+    }
   });
   $('#galLbClose').addEventListener('click', () => $('#galLightbox').classList.remove('open'));
   $('#galLightbox').addEventListener('click', e => { if (e.target === $('#galLightbox')) $('#galLightbox').classList.remove('open'); });
@@ -9921,40 +10138,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     });
   });
 
-  // Always show all pictures in Gallery, shuffled with 3D entrance on every open
-  const galBtn = document.querySelector('.nd-btn[data-open="gallery"]');
-  const galGrid = $('#galGrid');
-  function renderAlwaysVisibleShuffledGallery() {
-    if (!galGrid) return;
-    const tiles = GALLERY_PHOTOS.map((ph, i) => {
-      const tile = document.createElement('div');
-      tile.className = 'gal-tile';
-      tile.style.animationDelay = `${i * 65}ms`;
-      const img = document.createElement('img');
-      img.src = ph.src;
-      img.alt = ph.cap;
-      const cap = document.createElement('div');
-      cap.className = 'gal-tile-cap';
-      cap.textContent = ph.cap;
-      tile.append(img, cap);
-      tile.addEventListener('click', () => {
-        $('#galLbImg').src = ph.src;
-        $('#galLbCap').textContent = ph.cap;
-        $('#galLightbox').classList.add('open');
-      });
-      return tile;
-    });
-
-    const shuffled = shuffleArray(tiles);
-    galGrid.innerHTML = '';
-    shuffled.forEach(t => galGrid.appendChild(t));
-  }
-
-  if (galBtn) {
-    galBtn.addEventListener('click', () => {
-      setTimeout(renderAlwaysVisibleShuffledGallery, 40);
-    });
-  }
+  // Expose embedded keepsake photos to the unified Keepsake Gallery renderer
+  window.__GALLERY_PHOTOS = GALLERY_PHOTOS;
 })();
 </script>
 </body>
