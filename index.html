@@ -1,0 +1,2056 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>✦</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cupcake">
+<meta name="theme-color" content="#63151f">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="sanctuary">
+  <div class="halo"></div>
+  <canvas id="rays" width="600" height="600"></canvas>
+  <div class="arch-frame"></div>
+  <svg class="corner-orn tl" viewBox="0 0 40 40" fill="none" stroke="#f9ebd2" stroke-width="1">
+    <path d="M2 38 L2 10 Q2 2 10 2 L38 2" opacity=".65"/>
+    <path d="M8 22 L8 12 Q8 8 12 8 L22 8" opacity=".4"/>
+    <circle cx="12" cy="12" r="1.5" fill="#f9ebd2" stroke="none"/>
+  </svg>
+  <svg class="corner-orn tr" viewBox="0 0 40 40" fill="none" stroke="#f9ebd2" stroke-width="1">
+    <path d="M2 38 L2 10 Q2 2 10 2 L38 2" opacity=".65"/>
+    <path d="M8 22 L8 12 Q8 8 12 8 L22 8" opacity=".4"/>
+    <circle cx="12" cy="12" r="1.5" fill="#f9ebd2" stroke="none"/>
+  </svg>
+  <svg class="corner-orn bl" viewBox="0 0 40 40" fill="none" stroke="#f9ebd2" stroke-width="1">
+    <path d="M2 38 L2 10 Q2 2 10 2 L38 2" opacity=".65"/>
+    <path d="M8 22 L8 12 Q8 8 12 8 L22 8" opacity=".4"/>
+    <circle cx="12" cy="12" r="1.5" fill="#f9ebd2" stroke="none"/>
+  </svg>
+  <svg class="corner-orn br" viewBox="0 0 40 40" fill="none" stroke="#f9ebd2" stroke-width="1">
+    <path d="M2 38 L2 10 Q2 2 10 2 L38 2" opacity=".65"/>
+    <path d="M8 22 L8 12 Q8 8 12 8 L22 8" opacity=".4"/>
+    <circle cx="12" cy="12" r="1.5" fill="#f9ebd2" stroke="none"/>
+  </svg>
+  <canvas id="scene"></canvas>
+  <!-- Top-Left 3-Line Menu Button -->
+  <button id="navMini" aria-label="Open menu" aria-expanded="false">
+    <span class="nav-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+  </button>
+
+  <!-- Translucent Halo Backdrop for Expanded Dynamic Island -->
+  <div id="diBackdrop" aria-hidden="true"></div>
+
+  <!-- Dynamic Island Compact Pill (Swipe up to pause · Tap to open center halo) -->
+  <div id="musicIsland" role="region" aria-label="Now Playing">
+    <div class="di-compact" id="diCompact">
+      <div class="di-art" id="diArt" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13"/>
+          <circle cx="6" cy="18" r="3"/>
+          <circle cx="18" cy="16" r="3"/>
+        </svg>
+      </div>
+      <div class="di-info">
+        <div class="di-title-row">
+          <span class="di-title" id="diTitle">Now Playing</span>
+          <span class="di-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+        </div>
+        <div class="di-artist" id="diArtist">Sanctuary Music</div>
+      </div>
+      <div class="di-quick">
+        <button type="button" class="di-qbtn" id="diQuickReplay" aria-label="Replay song" title="Replay">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+        </button>
+        <button type="button" class="di-qbtn primary" id="diQuickPlay" aria-label="Play or pause" title="Play / Pause">
+          <svg id="diQuickPlayIco" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="7,4 20,12 7,20"/>
+          </svg>
+        </button>
+        <button type="button" class="di-qbtn close" id="diQuickClose" aria-label="Turn off music and close" title="Stop & Close">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Center Expanded Halo Dynamic Island -->
+  <div id="musicIslandCenter" role="dialog" aria-label="Now Playing Controls">
+    <div class="di-c-head">
+      <div class="di-c-art" id="diCArt" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13"/>
+          <circle cx="6" cy="18" r="3"/>
+          <circle cx="18" cy="16" r="3"/>
+        </svg>
+      </div>
+      <div class="di-info">
+        <div class="di-title-row">
+          <span class="di-c-title" id="diCTitle">Now Playing</span>
+          <span class="di-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+        </div>
+        <div class="di-c-artist" id="diCArtist">Sanctuary Music</div>
+      </div>
+      <button type="button" class="di-c-close" id="diCloseBtn" aria-label="Turn off music and close" title="Stop & Close">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"/>
+          <line x1="18" y1="6" x2="6" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="di-prog-row">
+      <span class="di-time" id="diCurTime">0:00</span>
+      <div class="di-bar"><div class="di-bar-fill" id="diBarFill"></div></div>
+      <span class="di-time" id="diDurTime">0:00</span>
+    </div>
+    <div class="di-controls">
+      <button type="button" class="di-cbtn" id="diReplayBtn" aria-label="Replay song" title="Replay">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+          <path d="M3 3v5h5"/>
+        </svg>
+      </button>
+      <button type="button" class="di-cbtn" id="diPrevBtn" aria-label="Previous song" title="Previous">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/>
+        </svg>
+      </button>
+      <button type="button" class="di-cbtn play" id="diPlayBtn" aria-label="Play or pause" title="Play / Pause">
+        <svg id="diPlayIco" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="7,4 20,12 7,20"/>
+        </svg>
+      </button>
+      <button type="button" class="di-cbtn" id="diNextBtn" aria-label="Next song" title="Next">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/>
+        </svg>
+      </button>
+    </div>
+    <div class="di-swipe-hint">swipe up to pause · tap outside to close</div>
+  </div>
+
+
+  <!-- Top-Right Calendar-cum-Clock Pill -->
+  <button id="calMini" aria-label="Open calendar and daily note">
+    <span class="cal-mini-meta">
+      <span class="cal-mini-time"><span id="calMiniTime">12:00 AM</span><span class="cal-mini-bell" id="calMiniBell" title="Alarm armed">⏰</span></span>
+      <span class="cal-mini-date" id="calMiniDate">23rd Dec 2026</span>
+    </span>
+    <span class="cal-mini-ico" aria-hidden="true">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="18" rx="3"/>
+        <line x1="16" y1="2" x2="16" y2="6"/>
+        <line x1="8" y1="2" x2="8" y2="6"/>
+        <line x1="3" y1="10" x2="21" y2="10"/>
+        <circle cx="12" cy="16" r="1.4" fill="currentColor" stroke="none"/>
+      </svg>
+    </span>
+  </button>
+
+  <!-- Top-Right Weather Tab (Just below Calendar) -->
+  <button id="weatherMini" aria-label="Open weather and carry checklist">
+    <span class="wm-ico" id="wmIco">☀️</span>
+    <span>
+      <span class="wm-temp" id="wmTemp">--°</span>
+      <span class="wm-city" id="wmCity">Weather</span>
+    </span>
+  </button>
+
+
+  <!-- Wax Seal just under Top-Right Calendar: To-Do Lists -->
+  <button class="wax-seal-btn" id="sealTodo" aria-label="Open To-Do List" title="To-Do List">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 11l3 3L22 4"/>
+      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+    </svg>
+    <span class="td-badge" id="tdBadge">0</span>
+  </button>
+
+  <!-- Wax Seal just below To-Do (Visible ONLY on Monthly 5th / Birthday / Anniversary to switch to Normal Home & back) -->
+  <button class="wax-seal-btn" id="sealSpecialToggle" aria-label="Switch between celebration and normal home" title="Normal Home Page">
+    <svg id="sealSpecialIco" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 10.5L12 3l9 7.5"/>
+      <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
+      <path d="M9.5 21v-6h5v6"/>
+    </svg>
+  </button>
+
+  <!-- Gentle Period Care & 1-Day Predictive Reminder Banner -->
+  <div id="careBanner" role="button" tabindex="0" aria-label="Open period care details">
+    <div class="cb-tag" id="cbTag">✦ Care Reminder</div>
+    <div class="cb-msg" id="cbMsg"></div>
+  </div>
+
+  <!-- Sunday Reminder Banner (Tomorrow is Monday Holiday for Self-Care & Personal Day) -->
+  <div id="sundayBanner" role="button" tabindex="0" aria-label="Tomorrow is Monday holiday reminder">
+    <div class="sb-tag">✦ Tomorrow Is Monday · Holiday</div>
+    <div class="sb-msg">Tomorrow is your Monday off — a holiday just for self-care, rest, and your personal day 🧿♥️</div>
+  </div>
+
+  <!-- 3D Translucent Center Reminder Card (Dynamic Island Style · Auto-dismisses + Top-Right Cross) -->
+  <div id="remBackdrop" aria-hidden="true"></div>
+  <div id="remCenter" role="dialog" aria-label="Reminder">
+    <button type="button" id="remClose" aria-label="Dismiss reminder" title="Dismiss">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+        <line x1="6" y1="6" x2="18" y2="18"/>
+        <line x1="18" y1="6" x2="6" y2="18"/>
+      </svg>
+    </button>
+    <div class="rem-icon" id="remIcon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 1.8 Q12 12 22.2 12 Q12 12 12 22.2 Q12 12 1.8 12 Q12 12 12 1.8 Z"/></svg></div>
+    <div class="rem-kicker" id="remKicker">✦ REMINDER</div>
+    <div class="rem-title" id="remTitle">Special Day</div>
+    <div class="rem-msg" id="remMsg"></div>
+    <div class="rem-meta" id="remMeta">always with you 🧿♥️</div>
+    <div class="rem-timer-track" aria-hidden="true"><div class="rem-timer-fill" id="remTimerFill"></div></div>
+  </div>
+
+  <!-- 3 Center Wax Seals (1st: Music Player, 2nd & 3rd: Reserved) -->
+  <div id="sealDock" aria-label="Sanctuary seals">
+    <button class="wax-seal-btn" id="sealMusic" aria-label="Open Music Player" title="Music Player">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="18" cy="16" r="3"/>
+      </svg>
+    </button>
+    <button class="wax-seal-btn" id="sealTwo" aria-label="Open Period Care and Calculator" title="Period Care">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+    <button class="wax-seal-btn" id="sealThree" aria-label="Open Love Letters" title="Our Letters">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="14" rx="2"/>
+        <polyline points="3 7 12 13 21 7"/>
+      </svg>
+    </button>
+    <button class="wax-seal-btn" id="sealFour" aria-label="Bring back today's postcard" title="Today's Postcard">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="3" width="16" height="18" rx="3"/>
+        <path d="M12 7.5 Q12 10.5 15 10.5 Q12 10.5 12 13.5 Q12 10.5 9 10.5 Q12 10.5 12 7.5 Z" fill="currentColor" stroke="none"/>
+        <line x1="8" y1="16.5" x2="16" y2="16.5"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Minimalist Countdown & Celebration HUD -->
+  <div id="hud">
+    <div class="hud-inner" id="hudBox">
+      <div class="timer-wrap" id="timerWrap">
+        <div class="target-date" id="targetDate">5th JANUARY 2027</div>
+        <div class="timer-row" style="margin-top:8px">
+          <div class="t-unit"><span class="t-val" id="tDays">00</span><span class="t-lbl">Days</span></div>
+          <span class="t-sep">·</span>
+          <div class="t-unit"><span class="t-val" id="tHours">00</span><span class="t-lbl">Hours</span></div>
+          <span class="t-sep">·</span>
+          <div class="t-unit"><span class="t-val" id="tMins">00</span><span class="t-lbl">Mins</span></div>
+          <span class="t-sep">·</span>
+          <div class="t-unit"><span class="t-val" id="tSecs">00</span><span class="t-lbl">Secs</span></div>
+        </div>
+      </div>
+
+      <div class="cel-wrap" id="celWrap">
+        <div class="cel-rule"></div>
+        <div class="cel-title" id="celTitle"></div>
+        <div class="cel-sub" id="celSub"></div>
+        <div class="cel-msg" id="celMsg"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3D Expanded Calendar-cum-Clock & Daily Quote Overlay -->
+<div id="calBackdrop" role="dialog" aria-modal="true" aria-labelledby="calFullDate">
+  <div id="calCard">
+    <button id="calClose" aria-label="Close calendar">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <line x1="6" y1="6" x2="18" y2="18"/>
+        <line x1="18" y1="6" x2="6" y2="18"/>
+      </svg>
+    </button>
+    <div class="cal-day-label" id="calWeekday">WEDNESDAY</div>
+    <div class="cal-full-date" id="calFullDate">23rd DECEMBER 2026</div>
+    <div class="cal-big-clock">
+      <span class="cal-big-time" id="calBigTime">12:00:00</span>
+      <span class="cal-big-ampm" id="calBigAmPm">AM</span>
+    </div>
+
+    <div class="cal-grid-wrap" id="calGridWrap">
+      <div class="cal-nav">
+        <div class="cal-nav-group">
+          <button type="button" class="cal-nav-btn" id="calPrevYear" aria-label="Previous year" title="Previous year">«</button>
+          <button type="button" class="cal-nav-btn" id="calPrevMonth" aria-label="Previous month" title="Previous month">‹</button>
+        </div>
+        <div class="cal-nav-center">
+          <button type="button" class="cal-month-label" id="calMonthLabel" aria-expanded="false" title="Pick month or year">DECEMBER 2026 ▾</button>
+          <button type="button" class="cal-today-btn" id="calTodayBtn">Today ↺</button>
+        </div>
+        <div class="cal-nav-group">
+          <button type="button" class="cal-nav-btn" id="calNextMonth" aria-label="Next month" title="Next month">›</button>
+          <button type="button" class="cal-nav-btn" id="calNextYear" aria-label="Next year" title="Next year">»</button>
+        </div>
+      </div>
+      <div class="cal-picker" id="calPicker" aria-hidden="true">
+        <div class="cal-picker-yr">
+          <button type="button" class="cal-nav-btn" id="calPickPrevYr" aria-label="Previous year">‹</button>
+          <input type="number" id="calPickYearInput" class="cal-yr-input" min="1900" max="2200" step="1" aria-label="Year">
+          <button type="button" class="cal-nav-btn" id="calPickNextYr" aria-label="Next year">›</button>
+        </div>
+        <div class="cal-picker-months" id="calPickerMonths"></div>
+      </div>
+      <div class="cal-weekdays">
+        <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+      </div>
+      <div class="cal-days" id="calDays"></div>
+      <div class="cal-val-legend" id="calValLegend" aria-label="Valentine's Week symbols"></div>
+      <div class="cal-reminders">
+        <button type="button" class="cal-rem-pill" id="calJumpBday" title="View Birthday Reminder">🎂 5th July · Cupcake's Birthday</button>
+        <button type="button" class="cal-rem-pill" id="calJumpVal" title="View Valentine's Week Reminder">🌹 Feb 7–14 · Valentine's Week</button>
+        <button type="button" class="cal-rem-pill" id="calJumpAnni" title="View Anniversary Reminder">♥️ 5th Nov · Our Anniversary</button>
+        <button type="button" class="cal-rem-pill" id="calRemMonday" title="View Monday Holiday Reminder">✦ Every Monday · Holiday &amp; Self-Care</button>
+      </div>
+      <div class="cal-sunday-note" id="calSundayNote">✦ Gentle Sunday Reminder: Tomorrow is Monday — your holiday for self-care, rest &amp; a personal day 🧿♥️</div>
+    </div>
+
+    <div class="cal-alarm-wrap" id="calAlarmWrap">
+      <div class="al-head">
+        <span class="al-kicker">✦ Alarm Clock</span>
+        <span class="al-count" id="alCount">0 active</span>
+      </div>
+      <form class="al-form" id="alForm">
+        <div class="al-row">
+          <input type="time" id="alTimeInput" class="al-input time" value="07:00" required aria-label="Alarm time">
+          <input type="text" id="alLabelInput" class="al-input lbl" placeholder="Label (e.g. Wake up, Office)" maxlength="36">
+        </div>
+        <div class="al-days" id="alDays" aria-label="Repeat days">
+          <button type="button" class="al-day-btn" data-d="0">S</button>
+          <button type="button" class="al-day-btn" data-d="1">M</button>
+          <button type="button" class="al-day-btn" data-d="2">T</button>
+          <button type="button" class="al-day-btn" data-d="3">W</button>
+          <button type="button" class="al-day-btn" data-d="4">T</button>
+          <button type="button" class="al-day-btn" data-d="5">F</button>
+          <button type="button" class="al-day-btn" data-d="6">S</button>
+        </div>
+        <div class="al-row">
+          <select id="alSoundSelect" class="al-select" aria-label="Alarm sound">
+            <option value="chime">Sanctuary Harp Chime</option>
+          </select>
+          <button type="button" class="al-btn" id="alTestBtn" title="Test alarm sound">▶</button>
+          <button type="submit" class="al-btn">+ Add</button>
+        </div>
+      </form>
+      <div class="al-list" id="alList"></div>
+    </div>
+
+    <div class="cal-divider">✦</div>
+    <div class="cal-quote-kicker">Today's Note For You</div>
+    <div class="cal-quote-text" id="calQuote"></div>
+    <div class="cal-quote-sign">always with you 🧿♥️</div>
+  </div>
+</div>
+
+
+<!-- 3D Music Player Modal -->
+<div id="musicBackdrop" role="dialog" aria-modal="true" aria-label="Music Player">
+  <div id="musicCard">
+    <div class="mp-head">
+      <span class="mp-brand">✦ Sanctuary Music</span>
+      <div class="mp-head-actions">
+        <button class="mp-icon-btn" id="mpMoreBtn" aria-label="More options" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="5" r="1.8"/>
+            <circle cx="12" cy="12" r="1.8"/>
+            <circle cx="12" cy="19" r="1.8"/>
+          </svg>
+        </button>
+        <button class="mp-icon-btn" id="mpClose" aria-label="Close music player">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+
+        <!-- 3-Dots Dropdown Menu -->
+        <div id="mpMenu" role="menu">
+          <button class="mp-menu-item" id="mpYtKeyBtn" role="menuitem">
+            <span>YouTube API Key</span>
+            <span class="mp-menu-val" id="mpYtKeyVal">Set</span>
+          </button>
+          <button class="mp-menu-item" id="mpImportBtn" role="menuitem">
+            <span>Import Local Audio</span>
+            <span class="mp-menu-val">+ MP3</span>
+          </button>
+          <button class="mp-menu-item" id="mpMenuSave" role="menuitem">
+            <span>Save to Library</span>
+            <span class="mp-menu-val" id="mpMenuSaveVal">★</span>
+          </button>
+          <div class="mp-menu-sep"></div>
+          <button class="mp-menu-item" id="mpRepeatBtn" role="menuitem">
+            <span>Repeat Mode</span>
+            <span class="mp-menu-val" id="mpRepeatVal">All</span>
+          </button>
+          <button class="mp-menu-item" id="mpSleepBtn" role="menuitem">
+            <span>Sleep Timer</span>
+            <span class="mp-menu-val" id="mpSleepVal">Off</span>
+          </button>
+          <div class="mp-menu-sep"></div>
+          <button class="mp-menu-item" id="mpClearDbBtn" role="menuitem">
+            <span>Clear Saved Library</span>
+            <span class="mp-menu-val" id="mpOfflineCount">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mp-now">
+      <div class="mp-art" id="mpArt">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13"/>
+          <circle cx="6" cy="18" r="3"/>
+          <circle cx="18" cy="16" r="3"/>
+        </svg>
+      </div>
+      <div class="mp-meta">
+        <div class="mp-title" id="mpTitle">Choose a melody</div>
+        <div class="mp-artist" id="mpArtist">Global recommendations &amp; offline library</div>
+      </div>
+      <button class="mp-save-cur" id="mpSaveCur" aria-label="Save track offline" title="Save offline">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"/>
+          <path d="m7 10 5 5 5-5"/>
+          <path d="M5 20h14"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mp-seek-wrap">
+      <input type="range" id="mpSeek" min="0" max="100" value="0" step="0.1" aria-label="Seek">
+      <div class="mp-times">
+        <span id="mpCurTime">0:00</span>
+        <span id="mpDurTime">0:00</span>
+      </div>
+    </div>
+
+    <div class="mp-controls">
+      <button class="mp-ctrl" id="mpShuffle" aria-label="Shuffle" title="Shuffle">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 3 21 3 21 8"/>
+          <line x1="4" y1="20" x2="21" y2="3"/>
+          <polyline points="21 16 21 21 16 21"/>
+          <line x1="15" y1="15" x2="21" y2="21"/>
+          <line x1="4" y1="4" x2="9" y2="9"/>
+        </svg>
+      </button>
+      <button class="mp-ctrl" id="mpPrev" aria-label="Previous" title="Previous">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/>
+        </svg>
+      </button>
+      <button class="mp-ctrl" id="mpPlay" aria-label="Play or pause" title="Play / Pause">
+        <svg id="mpPlayIco" width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="7,4 20,12 7,20"/>
+        </svg>
+      </button>
+      <button class="mp-ctrl" id="mpNext" aria-label="Next" title="Next">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/>
+        </svg>
+      </button>
+      <button class="mp-ctrl mp-speed-btn" id="mpSpeed" aria-label="Playback speed" title="Playback speed">1×</button>
+    </div>
+
+    <form class="mp-search-row" id="mpSearchForm">
+      <input type="search" id="mpSearch" placeholder="Search YouTube songs or paste YouTube link..." autocomplete="off">
+      <button type="submit" id="mpSearchBtn" aria-label="Search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"/>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+        </svg>
+      </button>
+    </form>
+
+    <div class="mp-tabs" id="mpTabs">
+      <button class="mp-tab active" data-tab="global">Global</button>
+      <button class="mp-tab" data-tab="love">Love</button>
+      <button class="mp-tab" data-tab="acoustic">Acoustic</button>
+      <button class="mp-tab" data-tab="lofi">Lo-Fi</button>
+      <button class="mp-tab" data-tab="offline" aria-label="Offline and Saved" title="Saved &amp; Offline" style="display:inline-flex;align-items:center;justify-content:center;padding:5px 13px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+    </div>
+
+    <div class="mp-pl-bar" id="mpPlBar" style="display:none;">
+      <select id="mpPlSelect" class="mp-pl-select" aria-label="Select playlist"></select>
+      <button type="button" class="mp-pl-btn" id="mpPlNew">+ New</button>
+      <button type="button" class="mp-pl-btn danger" id="mpPlDel" title="Delete playlist" aria-label="Delete playlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+    </div>
+
+    <div id="mpList" role="list">
+      <div class="mp-status">Loading global recommendations…</div>
+    </div>
+    <div class="mp-miss-note">“Press play, sway to your favorite beats, and let every melody fill your day with sunshine and big smiles — dance a little, cupcake! 🎶✨”</div>
+  </div>
+</div>
+
+
+<!-- 3D Period Care & Calculator Modal -->
+<div id="periodBackdrop" role="dialog" aria-modal="true" aria-label="Period Care and Calculator">
+  <div id="periodCard">
+    <div class="mp-head">
+      <span class="mp-brand">✦ Care &amp; Cycle</span>
+      <div class="mp-head-actions">
+        <button class="pc-btn" id="pcPreviewBtn" style="height:30px;padding:0 10px;font-size:12px;" title="Preview reminder states">Live</button>
+        <button class="mp-icon-btn" id="pcClose" aria-label="Close period care">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="pc-section">
+      <div class="pc-kicker">
+        <span id="pcStatusKicker">Cycle Status</span>
+        <span id="pcPostStats"></span>
+      </div>
+      <div class="pc-hero-status" id="pcHeroStatus">Calculating…</div>
+      <div class="pc-hero-sub" id="pcHeroSub"></div>
+      <div class="pc-love-note" id="pcLoveNote" style="display:none;"></div>
+    </div>
+
+    <div class="pc-section" id="pcGraphSection">
+      <div class="pc-graph-head">
+        <span class="pc-kicker" style="margin:0">3-Day Mood &amp; Cycle Graph</span>
+        <div class="pc-graph-nav">
+          <button type="button" class="pc-gnav-btn" id="pcGraphPrev" aria-label="Previous cycle" title="Previous cycle">‹</button>
+          <span class="pc-gnav-lbl" id="pcGraphCycleLbl">Latest</span>
+          <button type="button" class="pc-gnav-btn" id="pcGraphNext" aria-label="Next cycle" title="Next cycle">›</button>
+        </div>
+      </div>
+      <div class="pc-graph-legend">
+        <span class="pc-leg-item"><span class="pc-leg-dot mood"></span>Her Mood</span>
+        <span class="pc-leg-item"><span class="pc-leg-dot cycle"></span>Period Cycle</span>
+      </div>
+      <div class="pc-graph-box">
+        <canvas id="pcGraphCanvas" aria-label="Interactive 3-day mood and period cycle graph"></canvas>
+      </div>
+      <div class="pc-day-tabs" id="pcDayTabs" role="tablist" aria-label="Select period day"></div>
+      <div class="pc-day-editor">
+        <div class="pc-ed-summary" id="pcEdSummary">Tap any day on the graph to view or update mood &amp; cycle ✦</div>
+        <div class="pc-ed-row">
+          <span class="pc-ed-lbl">Mood</span>
+          <div class="pc-pill-group" id="pcMoodPills"></div>
+        </div>
+        <div class="pc-ed-row">
+          <span class="pc-ed-lbl">Cycle</span>
+          <div class="pc-pill-group" id="pcFlowPills"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pc-section" id="pcCareSection" style="display:none;">
+      <div class="pc-kicker"><span>Gentle Self-Care Reminders</span><span>🧿♥️</span></div>
+      <div class="pc-tips">
+        <div class="pc-tip"><b>Take Rest</b>Slow down, curl up warm, and let your body heal.</div>
+        <div class="pc-tip"><b>Eat Well</b>Warm, nourishing meals to keep your strength steady.</div>
+        <div class="pc-tip"><b>Drink Water</b>Sip warm water or herbal tea to ease cramps.</div>
+        <div class="pc-tip"><b>Have Treats</b>Dark chocolate or your favorite sweet — you deserve it.</div>
+      </div>
+    </div>
+
+    <div class="pc-section">
+      <div class="pc-kicker"><span>Peaceful Tracks For You</span><span>♫</span></div>
+      <div class="pc-tracks" id="pcTracks"></div>
+    </div>
+
+    <div class="pc-section">
+      <div class="pc-kicker"><span>Log Period Start Date</span><span>Bayesian Forecast</span></div>
+      <form class="pc-form" id="pcLogForm">
+        <input type="date" id="pcDateInput" class="pc-input" required>
+        <button type="submit" class="pc-btn">+ Log Date</button>
+      </form>
+      <div class="pc-chip-row" id="pcLoggedChips"></div>
+    </div>
+
+    <div class="pc-section">
+      <div class="pc-kicker"><span>Upcoming Predictions</span><span>80% Range</span></div>
+      <div class="pc-forecast-list" id="pcForecastList"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- 3D Love Letters Modal (Postcard Theme) -->
+<div id="lettersBackdrop" role="dialog" aria-modal="true" aria-label="Love Letters">
+  <div id="lettersCard">
+    <div class="lt-head">
+      <span class="lt-brand">✦ Our Letters</span>
+      <button class="lt-close" id="ltClose" aria-label="Close letters">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"/>
+          <line x1="18" y1="6" x2="6" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="lt-tabs" id="ltTabs">
+      <button type="button" class="lt-tab active" data-lt="0">Letter I</button>
+      <button type="button" class="lt-tab" data-lt="1">Letter II</button>
+      <button type="button" class="lt-tab" data-lt="2">A Promise</button>
+    </div>
+
+    <div class="lt-body" id="ltBody"></div>
+    <div class="lt-swipe-cue" id="ltSwipeCue">← swipe letter for next note →</div>
+  </div>
+</div>
+
+
+<!-- 3D Postcard Modal (4th Wax Seal · Swipeable Daily & Morning/Monday Note) -->
+<div id="postcardBackdrop" role="dialog" aria-modal="true" aria-label="Today's Postcard">
+  <div id="postcardCard">
+    <div class="pcard-border"></div>
+    <div class="pcard-geo" aria-hidden="true">
+      <svg viewBox="0 0 220 310" width="76%" height="76%" fill="none" stroke="#63151f" stroke-linecap="round">
+        <circle cx="110" cy="155" r="74" stroke-width="1" opacity=".32"/>
+        <circle cx="110" cy="155" r="56" stroke-width=".9" stroke-dasharray="2 6" opacity=".45"/>
+        <ellipse cx="110" cy="155" rx="74" ry="26" stroke-width="1" opacity=".36" transform="rotate(-24 110 155)"/>
+        <ellipse cx="110" cy="155" rx="74" ry="26" stroke-width="1" opacity=".36" transform="rotate(24 110 155)"/>
+        <polygon points="110,98 148,155 110,212 72,155" stroke-width="1.25" opacity=".72"/>
+        <polygon points="110,122 132,155 110,188 88,155" stroke-width=".9" opacity=".42"/>
+      </svg>
+    </div>
+    <button type="button" id="pcardClose" aria-label="Close postcard">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+        <line x1="6" y1="6" x2="18" y2="18"/>
+        <line x1="18" y1="6" x2="6" y2="18"/>
+      </svg>
+    </button>
+    <div class="pcard-inner" id="pcardInner">
+      <div class="pcard-kicker" id="pcardKicker">✦ TODAY'S NOTE ✦</div>
+      <div class="pcard-msg" id="pcardMsg"></div>
+      <div class="pcard-foot">
+        <div class="pcard-sign" id="pcardSign">always with you 🧿♥️</div>
+        <button type="button" class="pcard-flip-btn" id="pcardFlipBtn">● ○ · Swipe to Flip ↻</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<!-- 3D Weather & Carry Advisor Modal -->
+<div id="weatherBackdrop" role="dialog" aria-modal="true" aria-label="Weather and Carry Advisor">
+  <div id="weatherCard">
+    <div class="mp-head">
+      <span class="mp-brand">✦ Weather &amp; Carry</span>
+      <div class="mp-head-actions">
+        <button type="button" class="pc-btn" id="wxLocBtn" style="height:30px;padding:0 10px;font-size:12px;">Live GPS</button>
+        <button class="mp-icon-btn" id="wxClose" aria-label="Close weather">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="wx-hero">
+      <div>
+        <div class="wx-temp-big" id="wxTemp">--°C</div>
+        <div class="wx-cond" id="wxCond">Checking sky…</div>
+      </div>
+      <div style="text-align:right">
+        <div id="wxEmoji" style="font-size:32px;line-height:1">🌤️</div>
+        <div class="wx-city" id="wxMeta" style="margin-top:4px">Bhubaneswar / Bangalore</div>
+      </div>
+    </div>
+    <div class="wx-verdict" id="wxVerdict">Safe to head out with your usual essentials 🧿♥️</div>
+    <div class="wx-gear-grid" id="wxGearGrid"></div>
+    <div class="pc-kicker" style="margin-top:12px"><span>Preview Conditions</span><span>Offline Test</span></div>
+    <div class="wx-sim-row" id="wxSimRow">
+      <button type="button" class="wx-sim-btn active" data-wx="live">Live</button>
+      <button type="button" class="wx-sim-btn" data-wx="sunny">Hot &amp; Sun</button>
+      <button type="button" class="wx-sim-btn" data-wx="rain">Rain</button>
+      <button type="button" class="wx-sim-btn" data-wx="cold">Chilly</button>
+      <button type="button" class="wx-sim-btn" data-wx="storm">Stay In</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3D To-Do List Modal -->
+<div id="todoBackdrop" role="dialog" aria-modal="true" aria-label="To-Do List">
+  <div id="todoCard">
+    <div class="mp-head">
+      <span class="mp-brand">✦ My To-Do List</span>
+      <button class="mp-icon-btn" id="tdClose" aria-label="Close to-do list">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"/>
+          <line x1="18" y1="6" x2="6" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="td-progress-wrap">
+      <div class="td-progress-meta">
+        <span id="tdProgressText">0 of 0 completed</span>
+        <span id="tdProgressPct">0%</span>
+      </div>
+      <div class="td-progress-bar">
+        <div class="td-progress-fill" id="tdProgressFill"></div>
+      </div>
+    </div>
+
+    <form class="td-form" id="tdForm">
+      <div class="td-row">
+        <input type="text" id="tdInput" class="td-input" placeholder="Add a new task..." maxlength="120" autocomplete="off" required>
+        <button type="submit" class="td-add-btn">+ Add</button>
+      </div>
+      <div class="td-row">
+        <select id="tdPriority" class="td-select" aria-label="Priority">
+          <option value="medium">Med</option>
+          <option value="high">High</option>
+          <option value="low">Low</option>
+        </select>
+        <select id="tdCategory" class="td-select" aria-label="Category">
+          <option value="Personal">Personal</option>
+          <option value="Office">Office</option>
+          <option value="Self-Care">Self-Care</option>
+          <option value="Shopping">Shopping</option>
+        </select>
+        <input type="date" id="tdDueDate" class="td-date" aria-label="Due date">
+      </div>
+    </form>
+
+    <div class="td-toolbar">
+      <div class="td-filters" id="tdFilters">
+        <button type="button" class="td-filter active" data-f="all">All</button>
+        <button type="button" class="td-filter" data-f="active">Active</button>
+        <button type="button" class="td-filter" data-f="done">Done</button>
+        <button type="button" class="td-filter" data-f="high">High</button>
+      </div>
+      <button type="button" class="td-clear-btn" id="tdClearDone">Clear Done</button>
+    </div>
+
+    <div id="tdList" role="list"></div>
+  </div>
+</div>
+
+<!-- Alarm Ringing Overlay -->
+<div id="alarmRingBackdrop" role="alertdialog" aria-modal="true" aria-labelledby="alRingLabel">
+  <div id="alarmRingCard">
+    <div class="al-ring-ico" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+    </div>
+    <div class="al-ring-time" id="alRingTime">07:00 AM</div>
+    <div class="al-ring-label" id="alRingLabel">Good morning, my love 🧿♥️</div>
+    <div class="al-ring-actions">
+      <button type="button" class="al-ring-btn" id="alSnoozeBtn">Snooze 5m</button>
+      <button type="button" class="al-ring-btn primary" id="alDismissBtn">Dismiss</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- 3D Left-Corner Navigation Drawer -->
+<div id="navBackdrop" role="dialog" aria-modal="true" aria-label="Menu">
+  <div id="navDrawer">
+    <div class="nd-head">
+      <span class="nd-brand">✦ Sanctuary Menu</span>
+      <button class="mp-icon-btn" id="ndClose" aria-label="Close menu">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"/>
+          <line x1="18" y1="6" x2="6" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="nd-scroll-wrap" id="ndScrollWrap">
+      <div class="nd-items" id="ndItems">
+      <button type="button" class="nd-btn" data-open="about">
+        <span>About<span class="nd-sub">Our story, dates &amp; sanctuary</span></span>
+        <span class="nd-arr">→</span>
+      </button>
+      <button type="button" class="nd-btn" data-open="doodles">
+        <span>doodles🧿🧿<span class="nd-sub">Shayaris, songs, notes &amp; our dates</span></span>
+        <span class="nd-arr">→</span>
+      </button>
+      <button type="button" class="nd-btn" data-open="home">
+        <span>Home Corner<span class="nd-sub">Hold my hand, open when, sounds &amp; moon</span></span>
+        <span class="nd-arr">🏡</span>
+      </button>
+      <button type="button" class="nd-btn" data-open="gallery">
+        <span>Gallery<span class="nd-sub">Keepsake frames &amp; game photos</span></span>
+        <span class="nd-arr">→</span>
+      </button>
+      <button type="button" class="nd-btn" data-open="album">
+        <span>A Moment to Remember<span class="nd-sub">Keepsake photo album book</span></span>
+        <span class="nd-arr">→</span>
+      </button>
+      <button type="button" class="nd-btn" data-open="games">
+        <span>Games<span class="nd-sub">UNO, Snake, Ludo &amp; love oracle</span></span>
+        <span class="nd-arr">→</span>
+      </button>
+      <button type="button" class="nd-btn" id="ndValBtn">
+        <span>Valentine's Week<span class="nd-sub">8 daily themes, drone shows &amp; notes</span></span>
+        <span class="nd-arr">🌹</span>
+      </button>
+      <button type="button" class="nd-btn" id="ndNotifBtn">
+        <span>Notifications<span class="nd-sub" id="ndNotifSub">Tap to enable reminders &amp; alarms</span></span>
+        <span class="nd-arr" id="ndNotifState">Off</span>
+      </button>
+      </div>
+    </div>
+    <button type="button" class="nd-scroll-cue" id="ndScrollCue" aria-label="Scroll menu">↓ swipe up for more</button>
+  </div>
+</div>
+
+<!-- Home Corner Modal (Hold My Hand · Open When · Sounds of Home · Under the Same Moon) -->
+<div id="homeBackdrop" class="x3d-backdrop" role="dialog" aria-modal="true" aria-label="Home Corner">
+  <div id="homeCard" class="x3d-card">
+    <div class="mp-head">
+      <div class="x3d-head-left">
+        <button type="button" class="x3d-back-btn" data-back-menu="hmClose" aria-label="Back to menu" title="Back to Menu">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <span class="mp-brand">✦ Home Corner</span>
+      </div>
+      <button type="button" class="mp-icon-btn" id="hmClose" aria-label="Close Home Corner">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"/>
+          <line x1="18" y1="6" x2="6" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="hm-tabs" role="tablist" aria-label="Home Corner features">
+      <button type="button" class="hm-tab active" data-hmtab="hand" role="tab" aria-selected="true">Hold My Hand</button>
+      <button type="button" class="hm-tab" data-hmtab="openwhen" role="tab" aria-selected="false">Open When...</button>
+      <button type="button" class="hm-tab" data-hmtab="sounds" role="tab" aria-selected="false">Sounds of Home</button>
+      <button type="button" class="hm-tab" data-hmtab="moon" role="tab" aria-selected="false">Same Moon</button>
+    </div>
+
+    <div class="x3d-body">
+      <!-- TAB 1: HOLD MY HAND -->
+      <div class="hm-panel active" id="hmHandPanel">
+        <div class="hm-hand-stage" id="hmHandStage">
+          <canvas id="hmHandCanvas" aria-hidden="true"></canvas>
+          <div class="hm-hand-top">
+            <span class="hm-hand-pill" id="hmHandTimer">00:00 · resting</span>
+            <button type="button" class="hm-hand-audio-btn" id="hmBeatAudioBtn" aria-pressed="true">🔊 Heartbeat</button>
+          </div>
+          <button type="button" class="hm-hold-pad" id="hmHoldPad" aria-label="Press and hold to feel my heartbeat">
+            <svg class="hm-hold-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span class="hm-hold-lbl" id="hmHoldLbl">Hold Me</span>
+          </button>
+        </div>
+        <div class="hm-hand-whisper" id="hmHandWhisper">“Press and hold the heart whenever you want to feel me right beside you — slow beats, warm calm, always yours 🧿♥️”</div>
+      </div>
+
+      <!-- TAB 2: SITUATIONAL OPEN WHEN... -->
+      <div class="hm-panel" id="hmOpenWhenPanel">
+        <div class="hm-ow-intro" id="hmOwIntro">Pick whichever feeling is knocking on your heart right now ✦</div>
+        <div class="hm-ow-grid" id="hmOwGrid"></div>
+        <div class="hm-ow-reader" id="hmOwReader" aria-live="polite">
+          <div class="hm-ow-r-kicker" id="hmOwRKicker">✦ OPEN WHEN... ✦</div>
+          <div class="hm-ow-r-head" id="hmOwRHead"></div>
+          <div class="hm-ow-r-rule" aria-hidden="true"></div>
+          <div class="hm-ow-r-body" id="hmOwRBody"></div>
+          <div class="hm-ow-r-sign">— your doodles 🧿♥️</div>
+          <div class="hm-ow-r-bar">
+            <button type="button" class="hm-ow-r-btn" id="hmOwBack">← Envelopes</button>
+            <button type="button" class="hm-ow-r-btn" id="hmOwNext">Next Note ›</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: SOUNDS OF HOME -->
+      <div class="hm-panel" id="hmSoundsPanel">
+        <div class="hm-snd-list" id="hmSndList">
+          <div class="hm-snd-row" data-snd="rain">
+            <button type="button" class="hm-snd-tog" data-snd-tog="rain"><span>🌧️ Rain</span><span class="hm-snd-dot" aria-hidden="true"></span></button>
+            <input type="range" class="hm-snd-vol" data-snd-vol="rain" min="0" max="100" value="72" aria-label="Monsoon Rain volume">
+          </div>
+          <div class="hm-snd-row" data-snd="bells">
+            <button type="button" class="hm-snd-tog" data-snd-tog="bells"><span>🛕 Temple Bells</span><span class="hm-snd-dot" aria-hidden="true"></span></button>
+            <input type="range" class="hm-snd-vol" data-snd-vol="bells" min="0" max="100" value="68" aria-label="Evening Temple Bells volume">
+          </div>
+          <div class="hm-snd-row" data-snd="breeze">
+            <button type="button" class="hm-snd-tog" data-snd-tog="breeze"><span>🍃 Night Breeze</span><span class="hm-snd-dot" aria-hidden="true"></span></button>
+            <input type="range" class="hm-snd-vol" data-snd-vol="breeze" min="0" max="100" value="70" aria-label="Night Breeze volume">
+          </div>
+          <div class="hm-snd-row" data-snd="brown">
+            <button type="button" class="hm-snd-tog" data-snd-tog="brown"><span>🤎 Cozy Sleep</span><span class="hm-snd-dot" aria-hidden="true"></span></button>
+            <input type="range" class="hm-snd-vol" data-snd-vol="brown" min="0" max="100" value="68" aria-label="Cozy Sleep Hearth volume">
+          </div>
+          <div class="hm-snd-row" data-snd="lullaby">
+            <button type="button" class="hm-snd-tog" data-snd-tog="lullaby"><span>🌙 Night Lullaby</span><span class="hm-snd-dot" aria-hidden="true"></span></button>
+            <input type="range" class="hm-snd-vol" data-snd-vol="lullaby" min="0" max="100" value="65" aria-label="Night Sky Lullaby volume">
+          </div>
+        </div>
+
+        <div class="hm-timer-bar">
+          <div class="hm-timer-pills" id="hmSleepPills">
+            <button type="button" class="hm-t-btn active" data-smin="0">Off</button>
+            <button type="button" class="hm-t-btn" data-smin="15">15m</button>
+            <button type="button" class="hm-t-btn" data-smin="30">30m</button>
+            <button type="button" class="hm-t-btn" data-smin="45">45m</button>
+            <button type="button" class="hm-t-btn" id="hmStopAllSnd">Silence</button>
+          </div>
+          <span class="hm-timer-lbl" id="hmSleepStatus">Timer Off</span>
+        </div>
+
+        <div class="hm-breath-box">
+          <div class="hm-breath-left">
+            <div class="hm-breath-orb" id="hmBreathOrb" aria-hidden="true"></div>
+            <div class="hm-breath-txt">
+              <span class="hm-breath-phase" id="hmBreathPhase">Quiet Breathing</span>
+              <span class="hm-breath-sub" id="hmBreathSub">4s inhale · 4s hold · 6s exhale</span>
+            </div>
+          </div>
+          <button type="button" class="pc-btn" id="hmBreathBtn" style="height:28px;padding:0 11px;font-size:12px;">Start</button>
+        </div>
+      </div>
+
+      <!-- TAB 4: UNDER THE SAME MOON -->
+      <div class="hm-panel" id="hmMoonPanel">
+        <div class="hm-moon-stage" id="hmMoonStage" title="Tap to switch moon scene">
+          <canvas id="hmMoonCanvas" aria-label="Live moon phase, moon turning into ring, giving moon ring, forehead kiss and warm hug under the starry sky"></canvas>
+          <button type="button" class="hm-moon-audio-btn" id="hmMoonAudioBtn" aria-pressed="false">🔇 Night Sky Audio</button>
+        </div>
+        <div class="hm-moon-prog" aria-hidden="true"><div class="hm-moon-prog-fill" id="hmMoonProgFill"></div></div>
+        <div class="hm-moon-ctrls" aria-label="Moon animation controls">
+          <button type="button" class="hm-moon-btn" id="hmMoonRev" aria-label="Previous moon scene" title="Reverse">‹ Reverse</button>
+          <button type="button" class="hm-moon-btn" id="hmMoonPlay" aria-label="Pause or play moon animation" title="Play / Pause">❚❚ Pause</button>
+          <button type="button" class="hm-moon-btn" id="hmMoonFwd" aria-label="Next moon scene" title="Forward">Forward ›</button>
+        </div>
+        <div class="hm-moon-meta">
+          <div class="hm-moon-stat">
+            <div class="hm-moon-k">Tonight's Moon</div>
+            <div class="hm-moon-v" id="hmMoonPhaseTxt">Waxing Gibbous</div>
+          </div>
+          <div class="hm-moon-stat">
+            <div class="hm-moon-k">Illumination · Sky</div>
+            <div class="hm-moon-v" id="hmMoonIllumTxt">82% · IST</div>
+          </div>
+        </div>
+        <div class="hm-moon-note" id="hmMoonNote">“Step near your window tonight, cupcake — whether in Bhubaneswar or Bangalore, we are looking up at the exact same moon under the exact same sky 🧿♥️”</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3D About Modal -->
+<div id="aboutBackdrop" class="x3d-backdrop" role="dialog" aria-modal="true" aria-label="About">
+  <div id="aboutCard" class="x3d-card">
+    <div class="mp-head">
+      <div class="x3d-head-left"><button type="button" class="x3d-back-btn" data-back-menu="abClose" aria-label="Back to menu" title="Back to Menu"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button><span class="mp-brand">✦ About Cupcake</span></div>
+      <button class="mp-icon-btn" id="abClose" aria-label="Close about">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"/>
+          <line x1="18" y1="6" x2="6" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="x3d-body">
+      <div class="ab-deck-wrap" id="abDeckWrap">
+        <div class="ab-deck-viewport" id="abDeckViewport">
+          <div class="ab-deck-track" id="abDeckTrack">
+            <!-- Slide 1: For My Favorite Chaos -->
+            <div class="ab-deck-slide">
+              <div class="ab-postcard is-open" id="abPostcard" title="Swipe left for Our Story · Tap to fold / unfold">
+                <div class="ab-pc-half ab-pc-top unfolded" id="abPcTop">
+                  <div class="ab-pc-page">
+                    <div class="ab-pc-border"></div>
+                  </div>
+                </div>
+                <div class="ab-pc-half ab-pc-bottom">
+                  <div class="ab-pc-page">
+                    <div class="ab-pc-border"></div>
+                  </div>
+                </div>
+                <div class="ab-pc-crease"></div>
+                <div class="ab-pc-center-msg show" id="abPcMsg">
+                  <canvas id="abCoupleCanvas" class="ab-couple-canvas" aria-label="Couple petting, kissies, teddy bear hug, flowers, and chocolate animation"></canvas>
+                  <div class="ab-pc-tag">✦ For My Favorite Chaos ✦</div>
+                  <div class="ab-pc-copy">“My kuchi kuchi cupcake &amp; pumpkin pie with salted caramel dressing — even when you’re a little grumpy, sleepy, and wonderfully messy, you are still the sweetest, softest home my heart ever found. Every pout, every tangled morning, and every bit of your chaos is mine to adore.”</div>
+                  <div class="ab-pc-sign">always yours 🧿♥️</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2: Our Forever Life Story (Strictly inside the arched postcard border) -->
+            <div class="ab-deck-slide">
+              <div class="ab-postcard ab-life-postcard is-open" id="abLifePostcard" title="Swipe right to go back · Tap to fold / unfold">
+                <div class="ab-pc-half ab-pc-top unfolded" id="abLifeTop">
+                  <div class="ab-pc-page">
+                    <div class="ab-pc-border"></div>
+                  </div>
+                </div>
+                <div class="ab-pc-half ab-pc-bottom">
+                  <div class="ab-pc-page">
+                    <div class="ab-pc-border"></div>
+                  </div>
+                </div>
+                <div class="ab-pc-crease"></div>
+                <div class="ab-pc-center-msg ab-life-msg show" id="abLifeMsg">
+                  <div class="ab-life-head">
+                    <div class="ab-life-step" id="abLifeStep">✦ OUR STORY · 1 / 35 ✦</div>
+                    <div class="ab-life-title" id="abLifeTitle">Falling in Love</div>
+                  </div>
+                  <canvas id="abLifeCanvas" class="ab-life-canvas" aria-label="Our forever life story outline animation"></canvas>
+                  <div class="ab-life-sub" id="abLifeSub">“Two hearts quietly finding their favorite home.”</div>
+                  <div class="ab-life-prog" aria-hidden="true"><div class="ab-life-prog-fill" id="abLifeProg"></div></div>
+                  <div class="ab-life-ctrls">
+                    <button type="button" class="ab-life-btn" id="abLifePrev" aria-label="Previous moment">‹ Prev</button>
+                    <button type="button" class="ab-life-btn" id="abLifePlay" aria-label="Pause or play">❚❚</button>
+                    <button type="button" class="ab-life-btn" id="abLifeNext" aria-label="Next moment">Next ›</button>
+                    <button type="button" class="ab-life-btn" id="abLifeAudio" aria-label="Toggle story audio" title="Toggle story audio">🔊</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3: Her Family Story ("Crumble Cookies") -->
+            <div class="ab-deck-slide">
+              <div class="ab-postcard ab-life-postcard ab-fam-postcard is-open" id="abFamPostcard" title="Swipe right to go back · Tap to fold / unfold">
+                <div class="ab-pc-half ab-pc-top unfolded" id="abFamTop">
+                  <div class="ab-pc-page">
+                    <div class="ab-pc-border"></div>
+                  </div>
+                </div>
+                <div class="ab-pc-half ab-pc-bottom">
+                  <div class="ab-pc-page">
+                    <div class="ab-pc-border"></div>
+                  </div>
+                </div>
+                <div class="ab-pc-crease"></div>
+                <div class="ab-pc-center-msg ab-fam-msg show" id="abFamMsg">
+                  <div class="ab-fam-head">
+                    <div class="ab-fam-step" id="abFamStep">✦ CRUMBLE COOKIES · 1 / 7 ✦</div>
+                    <div class="ab-fam-title" id="abFamTitle">Hieee! I am Cupcake</div>
+                  </div>
+                  <canvas id="abFamCanvas" class="ab-fam-canvas" aria-label="Cupcake introducing her family Cookie, Butterscotch, and Oreo — together Crumble Cookies"></canvas>
+                  <div class="ab-fam-bottom">
+                    <div class="ab-fam-sub" id="abFamSub">“Hieee! I am Cupcake, the eldest daughter — also lovingly called Kuchi Kuchi &amp; Pumpkin Pie with Salted Caramel Dressing!”</div>
+                    <div class="ab-life-prog" aria-hidden="true"><div class="ab-life-prog-fill" id="abFamProg"></div></div>
+                    <div class="ab-life-ctrls">
+                      <button type="button" class="ab-life-btn" id="abFamPrev" aria-label="Backward scene">‹ Back</button>
+                      <button type="button" class="ab-life-btn" id="abFamPlay" aria-label="Pause or play">❚❚</button>
+                      <button type="button" class="ab-life-btn" id="abFamNext" aria-label="Forward scene">Next ›</button>
+                      <button type="button" class="ab-life-btn" id="abFamAudio" aria-label="Toggle family story sound" title="Toggle sound">🔊</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 4: Her Farewell (23rd December) -->
+            <div class="ab-deck-slide">
+              <div class="ab-postcard ab-life-postcard ab-fam-postcard is-open" id="abFwPostcard" title="Swipe right to go back · Tap to fold / unfold">
+                <div class="ab-pc-half ab-pc-top unfolded" id="abFwTop">
+                  <div class="ab-pc-page">
+                    <div class="ab-pc-border"></div>
+                  </div>
+                </div>
+                <div class="ab-pc-half ab-pc-bottom">
+                  <div class="ab-pc-page">
+                    <div class="ab-pc-border"></div>
+                  </div>
+                </div>
+                <div class="ab-pc-crease"></div>
+                <div class="ab-pc-center-msg ab-fam-msg ab-fw-msg show" id="abFwMsg">
+                  <div class="ab-fam-head ab-fw-head">
+                    <div class="ab-fam-step ab-fw-step" id="abFwStep">✦ 23RD DECEMBER · 1 / 8 ✦</div>
+                    <div class="ab-fam-title ab-fw-title" id="abFwTitle">Her Purple Saree · Farewell</div>
+                  </div>
+                  <canvas id="abFwCanvas" class="ab-fam-canvas" aria-label="23rd December Farewell animation in purple saree, oxidised jhumkas, and navy blue and silver bangles"></canvas>
+                  <div class="ab-fam-bottom">
+                    <div class="ab-fam-sub ab-fw-sub" id="abFwSub">“23rd December — she glowed in her royal purple saree, a tiny black bindi, swaying oxidised jhumkas &amp; navy blue glass bangles framed by silver outside.”</div>
+                    <div class="ab-life-prog" aria-hidden="true"><div class="ab-life-prog-fill ab-fw-prog-fill" id="abFwProg"></div></div>
+                    <div class="ab-life-ctrls">
+                      <button type="button" class="ab-life-btn" id="abFwPrev" aria-label="Previous farewell moment">‹ Back</button>
+                      <button type="button" class="ab-life-btn" id="abFwPlay" aria-label="Pause or play farewell story">❚❚</button>
+                      <button type="button" class="ab-life-btn" id="abFwNext" aria-label="Next farewell moment">Next ›</button>
+                      <button type="button" class="ab-life-btn" id="abFwAudio" aria-label="Toggle farewell sound" title="Toggle sound">🔊</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ab-deck-nav">
+          <div class="ab-deck-tabs" role="tablist" aria-label="About postcards">
+            <button type="button" class="ab-deck-tab active" data-slide="0" role="tab" aria-selected="true">Sweet Chaos</button>
+            <button type="button" class="ab-deck-tab" data-slide="1" role="tab" aria-selected="false">Forever Us</button>
+            <button type="button" class="ab-deck-tab" data-slide="2" role="tab" aria-selected="false">Crumble Cookies</button>
+            <button type="button" class="ab-deck-tab" data-slide="3" role="tab" aria-selected="false">E-CELL Finale</button>
+          </div>
+          <span class="ab-deck-hint" id="abDeckHint">swipe left →</span>
+        </div>
+
+        <button type="button" class="pc-btn ab-pc-toggle" id="abFoldBtn">Fold / Unfold Postcard ↻</button>
+      </div>
+
+      <div class="x3d-box">
+        <div class="x3d-kv"><span>Together Since</span><span>5th November 2026</span></div>
+        <div class="x3d-kv"><span>Next Chapter</span><span>5th January 2027</span></div>
+        <div class="x3d-kv"><span>Signature</span><span>All ways and always</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3D Doodles Modal (doodles🧿🧿 · 2 Foldable Postcards: Shayari + Songs Audio Player) -->
+<div id="doodlesBackdrop" class="x3d-backdrop" role="dialog" aria-modal="true" aria-label="doodles">
+  <div id="doodlesCard" class="x3d-card">
+    <div class="mp-head">
+      <div class="x3d-head-left"><button type="button" class="x3d-back-btn" data-back-menu="ddClose" aria-label="Back to menu" title="Back to Menu"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button><span class="mp-brand">✦ doodles🧿🧿</span></div>
+      <button type="button" class="mp-icon-btn" id="ddClose" aria-label="Close doodles">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"/>
+          <line x1="18" y1="6" x2="6" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="x3d-body">
+      <div class="dd-deck-wrap" id="ddDeckWrap">
+        <div class="dd-deck-viewport" id="ddDeckViewport">
+          <div class="dd-deck-track" id="ddDeckTrack">
+            <!-- Postcard 1: Hindi Shayaris -->
+            <div class="dd-deck-slide">
+              <div class="ab-postcard is-open" id="ddPostcard" title="Swipe left or right for next sher · Tap to fold / unfold">
+                <div class="ab-pc-half ab-pc-top unfolded" id="ddPcTop">
+                  <div class="ab-pc-page">
+                    <div class="ab-pc-border"></div>
+                  </div>
+                </div>
+                <div class="ab-pc-half ab-pc-bottom">
+                  <div class="ab-pc-page">
+                    <div class="ab-pc-border"></div>
+                  </div>
+                </div>
+                <div class="ab-pc-crease"></div>
+                <div class="dd-geo-bg" aria-hidden="true">
+                  <svg viewBox="0 0 220 310" fill="none" stroke="#63151f" stroke-linecap="round">
+                    <circle cx="110" cy="155" r="74" stroke-width="1" opacity=".36"/>
+                    <circle cx="110" cy="155" r="56" stroke-width=".9" stroke-dasharray="2 6" opacity=".48"/>
+                    <ellipse cx="110" cy="155" rx="74" ry="26" stroke-width="1" opacity=".4" transform="rotate(-24 110 155)"/>
+                    <ellipse cx="110" cy="155" rx="74" ry="26" stroke-width="1" opacity=".4" transform="rotate(24 110 155)"/>
+                    <polygon points="110,98 148,155 110,212 72,155" stroke-width="1.25" opacity=".76"/>
+                  </svg>
+                </div>
+                <div class="ab-pc-center-msg show" id="ddPcMsg">
+                  <div class="dd-top-kicker" id="ddKicker">✦ 1 / 3 · SHAYARI ✦</div>
+                  <div class="dd-shayari-stage" id="ddShayariStage" aria-live="polite"></div>
+                  <div class="dd-swipe-cue" id="ddSwipeCue">← swipe postcard for next sher →</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Postcard 2: Songs For You (Heading + Audio Player + Subtitle strictly inside maroon border) -->
+            <div class="dd-deck-slide">
+              <div class="ab-postcard is-open" id="ddSongPostcard" title="Swipe left or right for next song · Tap to fold / unfold">
+                <div class="ab-pc-half ab-pc-top unfolded" id="ddSongTop">
+                  <div class="ab-pc-page">
+                    <div class="ab-pc-border"></div>
+                  </div>
+                </div>
+                <div class="ab-pc-half ab-pc-bottom">
+                  <div class="ab-pc-page">
+                    <div class="ab-pc-border"></div>
+                  </div>
+                </div>
+                <div class="ab-pc-crease"></div>
+                <div class="dd-geo-bg" aria-hidden="true">
+                  <svg viewBox="0 0 220 310" fill="none" stroke="#63151f" stroke-linecap="round">
+                    <circle cx="110" cy="155" r="74" stroke-width="1" opacity=".34"/>
+                    <circle cx="110" cy="155" r="56" stroke-width=".9" stroke-dasharray="2 6" opacity=".46"/>
+                    <ellipse cx="110" cy="155" rx="74" ry="26" stroke-width="1" opacity=".38" transform="rotate(-24 110 155)"/>
+                    <ellipse cx="110" cy="155" rx="74" ry="26" stroke-width="1" opacity=".38" transform="rotate(24 110 155)"/>
+                    <polygon points="110,98 148,155 110,212 72,155" stroke-width="1.2" opacity=".72"/>
+                  </svg>
+                </div>
+                <div class="ab-pc-center-msg dd-song-msg show" id="ddSongMsg">
+                  <div class="dd-top-kicker" id="ddSongKicker">✦ 1 / 11 · SONGS FOR YOU ✦</div>
+
+                  <div class="dd-song-head-wrap">
+                    <div class="dd-song-heading" id="ddSongHeadingStage" aria-live="polite"></div>
+                    <div class="dd-song-rule" aria-hidden="true"></div>
+                  </div>
+
+                  <div class="dd-player-box" id="ddPlayerBox">
+                    <div class="dd-pl-top">
+                      <div class="dd-pl-meta">
+                        <div class="dd-pl-title" id="ddSongTitle">Tu Dhire Dhire Chal Re Samaya</div>
+                        <div class="dd-pl-status" id="ddSongStatus">Tap play to listen ✦</div>
+                      </div>
+                      <div class="dd-pl-right">
+                        <span class="dd-pl-tag" id="ddSongTag">Odia</span>
+                        <span class="dd-pl-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                      </div>
+                    </div>
+                    <div class="dd-pl-seek-row">
+                      <span class="dd-pl-time" id="ddSongCur">0:00</span>
+                      <input type="range" class="dd-pl-seek" id="ddSongSeek" min="0" max="100" value="0" step="0.1" aria-label="Song progress">
+                      <span class="dd-pl-time" id="ddSongDur">0:00</span>
+                    </div>
+                    <div class="dd-pl-ctrls">
+                      <button type="button" class="dd-pl-btn" id="ddSongPrev" aria-label="Previous song" title="Previous song">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+                      </button>
+                      <button type="button" class="dd-pl-btn play" id="ddSongPlay" aria-label="Play or pause song" title="Play / Pause">
+                        <svg id="ddSongPlayIco" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="7,4 20,12 7,20"/></svg>
+                      </button>
+                      <button type="button" class="dd-pl-btn" id="ddSongNext" aria-label="Next song" title="Next song">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+                      </button>
+                      <button type="button" class="dd-pl-load" id="ddSongLoadBtn" aria-label="Attach local MP3 for this song" title="Attach local MP3 if not in folder">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 20h14"/></svg>
+                      </button>
+                    </div>
+                    <input type="file" id="ddSongFileInput" accept="audio/*" multiple hidden>
+                  </div>
+
+                  <div class="dd-song-sub-stage" id="ddSongSubStage" aria-live="polite"></div>
+
+                  <div class="dd-swipe-cue">← swipe postcard for next song →</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Postcard 3: 5 Small Letters (Courage, Patience, Love, Humility & Gratitude) -->
+            <div class="dd-deck-slide">
+              <div class="ab-postcard is-open" id="ddExtraPostcard" title="Swipe left or right for next letter · Tap to fold / unfold">
+                <div class="ab-pc-half ab-pc-top unfolded" id="ddExtraTop">
+                  <div class="ab-pc-page">
+                    <div class="ab-pc-border"></div>
+                  </div>
+                </div>
+                <div class="ab-pc-half ab-pc-bottom">
+                  <div class="ab-pc-page">
+                    <div class="ab-pc-border"></div>
+                  </div>
+                </div>
+                <div class="ab-pc-crease"></div>
+                <div class="dd-geo-bg" aria-hidden="true">
+                  <svg viewBox="0 0 220 310" fill="none" stroke="#63151f" stroke-linecap="round">
+                    <circle cx="110" cy="155" r="74" stroke-width="1" opacity=".34"/>
+                    <circle cx="110" cy="155" r="56" stroke-width=".9" stroke-dasharray="2 6" opacity=".46"/>
+                    <ellipse cx="110" cy="155" rx="74" ry="26" stroke-width="1" opacity=".38" transform="rotate(-24 110 155)"/>
+                    <ellipse cx="110" cy="155" rx="74" ry="26" stroke-width="1" opacity=".38" transform="rotate(24 110 155)"/>
+                    <polygon points="110,98 148,155 110,212 72,155" stroke-width="1.2" opacity=".72"/>
+                  </svg>
+                </div>
+                <div class="ab-pc-center-msg dd-extra-msg show" id="ddExtraMsg">
+                  <div class="dd-top-kicker" id="ddExtraKicker">✦ 1 / 5 · SMALL LETTERS ✦</div>
+                  <div class="dd-extra-head-wrap">
+                    <div class="dd-extra-heading" id="ddExtraHeadingStage" aria-live="polite"></div>
+                    <div class="dd-extra-sub-stage" id="ddExtraSubStage" aria-live="polite"></div>
+                    <div class="dd-song-rule" aria-hidden="true"></div>
+                  </div>
+                  <div class="dd-extra-stage" id="ddExtraStage" aria-live="polite"></div>
+                  <div class="dd-swipe-cue" id="ddExtraCue">← swipe postcard for next letter →</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Postcard 4: Our Dates (Cafe Bengaluru · Lingaraj Temple · ISKCON & Silver Oxidised Jhumkas) -->
+            <div class="dd-deck-slide">
+              <div class="ab-postcard is-open" id="ddDatePostcard" title="Swipe left or right for next memory · Tap to fold / unfold">
+                <div class="ab-pc-half ab-pc-top unfolded" id="ddDateTop">
+                  <div class="ab-pc-page">
+                    <div class="ab-pc-border"></div>
+                  </div>
+                </div>
+                <div class="ab-pc-half ab-pc-bottom">
+                  <div class="ab-pc-page">
+                    <div class="ab-pc-border"></div>
+                  </div>
+                </div>
+                <div class="ab-pc-crease"></div>
+                <div class="ab-pc-center-msg dd-date-msg show" id="ddDateMsg">
+                  <div class="dd-date-head">
+                    <div class="dd-date-step" id="ddDateStep">✦ CAFE BENGALURU · 1 / 10 ✦</div>
+                    <div class="dd-date-title" id="ddDateTitle">Our 1st Date · Flowers &amp; Ferrero Rocher</div>
+                  </div>
+                  <canvas id="ddDateCanvas" class="dd-date-canvas" aria-label="Animated story of our dates at Cafe Bengaluru, Lingaraj Temple, ISKCON Temple, silver oxidised jhumkas, and DN Regalia Mall"></canvas>
+                  <div class="dd-date-bottom">
+                    <div class="dd-date-sub" id="ddDateSub">“Our first date at Cafe Bengaluru — I brought her fresh flowers &amp; Ferrero Rocher chocolates, watching her smile light up the whole café.”</div>
+                    <div class="ab-life-prog" aria-hidden="true"><div class="ab-life-prog-fill dd-date-prog-fill" id="ddDateProg"></div></div>
+                    <div class="ab-life-ctrls">
+                      <button type="button" class="ab-life-btn" id="ddDatePrev" aria-label="Previous memory">‹ Back</button>
+                      <button type="button" class="ab-life-btn" id="ddDatePlay" aria-label="Pause or play memories">❚❚</button>
+                      <button type="button" class="ab-life-btn" id="ddDateNext" aria-label="Next memory">Next ›</button>
+                      <button type="button" class="ab-life-btn" id="ddDateAudio" aria-label="Toggle memory chime audio" title="Toggle sound">🔊</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Postcard 5: Good Bye (Bus Stand · Bus Arrives · Touching Her Feet · Tight Hug · Forehead Kiss · Bright Career) -->
+            <div class="dd-deck-slide">
+              <div class="ab-postcard is-open" id="ddByePostcard" title="Swipe left or right for next moment · Tap to fold / unfold">
+                <div class="ab-pc-half ab-pc-top unfolded" id="ddByeTop">
+                  <div class="ab-pc-page">
+                    <div class="ab-pc-border"></div>
+                  </div>
+                </div>
+                <div class="ab-pc-half ab-pc-bottom">
+                  <div class="ab-pc-page">
+                    <div class="ab-pc-border"></div>
+                  </div>
+                </div>
+                <div class="ab-pc-crease"></div>
+                <div class="ab-pc-center-msg dd-bye-msg show" id="ddByeMsg">
+                  <div class="dd-date-head">
+                    <div class="dd-date-step" id="ddByeStep">✦ GOOD BYE · 1 / 6 ✦</div>
+                    <div class="dd-date-title" id="ddByeTitle">At the Bus Stand · New Chapter</div>
+                  </div>
+                  <canvas id="ddByeCanvas" class="dd-date-canvas" aria-label="Happy goodbye animation at the bus stand with blessings, tight hug, forehead kiss, and bright career ahead"></canvas>
+                  <div class="dd-date-bottom">
+                    <div class="dd-date-sub" id="ddByeSub">“Standing together at the bus stand with her travel bag &amp; the biggest smiles — excited for the bright, successful chapter waiting ahead!”</div>
+                    <div class="ab-life-prog" aria-hidden="true"><div class="ab-life-prog-fill dd-bye-prog-fill" id="ddByeProg"></div></div>
+                    <div class="ab-life-ctrls">
+                      <button type="button" class="ab-life-btn" id="ddByePrev" aria-label="Previous goodbye moment">‹ Back</button>
+                      <button type="button" class="ab-life-btn" id="ddByePlay" aria-label="Pause or play goodbye story">❚❚</button>
+                      <button type="button" class="ab-life-btn" id="ddByeNext" aria-label="Next goodbye moment">Next ›</button>
+                      <button type="button" class="ab-life-btn" id="ddByeAudio" aria-label="Toggle goodbye chime audio" title="Toggle sound">🔊</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Postcard 6: To Cupcake (Reassurance Letter from Doodles) -->
+            <div class="dd-deck-slide">
+              <div class="ab-postcard is-open" id="ddCupPostcard" title="Scroll to read · Tap header or button to fold / unfold">
+                <div class="ab-pc-half ab-pc-top unfolded" id="ddCupTop">
+                  <div class="ab-pc-page">
+                    <div class="ab-pc-border"></div>
+                  </div>
+                </div>
+                <div class="ab-pc-half ab-pc-bottom">
+                  <div class="ab-pc-page">
+                    <div class="ab-pc-border"></div>
+                  </div>
+                </div>
+                <div class="ab-pc-crease"></div>
+                <div class="dd-geo-bg" aria-hidden="true">
+                  <svg viewBox="0 0 220 310" fill="none" stroke="#63151f" stroke-linecap="round">
+                    <circle cx="110" cy="155" r="74" stroke-width="1" opacity=".32"/>
+                    <circle cx="110" cy="155" r="56" stroke-width=".9" stroke-dasharray="2 6" opacity=".44"/>
+                    <ellipse cx="110" cy="155" rx="74" ry="26" stroke-width="1" opacity=".36" transform="rotate(-24 110 155)"/>
+                    <ellipse cx="110" cy="155" rx="74" ry="26" stroke-width="1" opacity=".36" transform="rotate(24 110 155)"/>
+                    <polygon points="110,98 148,155 110,212 72,155" stroke-width="1.2" opacity=".7"/>
+                  </svg>
+                </div>
+                <div class="ab-pc-center-msg dd-cup-msg show" id="ddCupMsg">
+                  <div class="dd-cup-head">
+                    <div class="dd-cup-kicker">✦ FROM DOODLES ✦</div>
+                    <div class="dd-cup-title">To Cupcake</div>
+                    <div class="dd-cup-sub">a raw heart-to-heart from doodles</div>
+                    <div class="dd-song-rule" aria-hidden="true"></div>
+                  </div>
+                  <div class="dd-cup-scroll" id="ddCupScroll">
+                    <p>Hi cupcake ♥️🧿🧁!!!, this is me your Pratik.....ah sorry doodles as you say, I want you to read this message and I want you to read out loud, this message contains something for you okay like I am not writing using some AI chatbot or using some template so please ignore any of my grammatical errors, I want this message to be as raw as possible like a heart to heart conversation.....no conversation is not a good word but you can say that saying, yeah saying like a heart to heart saying to you from me......you know there is a very good book by Naval Ravikant that says that the 80% stuffs you have been thinking and worrying about whole the time will never happen to you and the rest 20% will happen in the most unexpected ways, and believe me when I am saying this you are that one 20% like I was not even looking, not even thinking of.....and you know what's the best part it is the best 20% I can ever ask for like, I have remembered to asking God for love and I have asked this repeatedly at like every mandir in front of every dargah every church and every time god be like NO!... and if I asked hard enough I am very much sure that God would have given me someone but that someone wouldn't be you I am so glad like God didn't listen me in those days...🤣😂, silly me like at one point I have accepted the fact that may be I was destined to be alone.... it's not bad to be alone to be honest like there are so many people that are alone but is this really what I want....no, the answer is a humble no....you know what makes a human a human, not a great family not a great degree from a prestigious university or some great house or cars...sure those things are good but I believe what makes a human being human is the little moments of happiness, like the first cry at the delivery room, have ever noticed that the content of a mother holding her precious child listening those tiny little heartbeats, the holding of hand by those little fingers or when a father holds his blood first time in his hands like it was yesterday he was a child crying for hot wheels and toys and stuff but today he is a father or like when you first hold my hands you know that date...I sill remembered like I was quiet anxious and like try to touch you hands....tiny little hands then you just hold my hands it was like a surge of emotions my brain couldn't process fully at that time, and the moment you kissed me in that hotel unexpectedly and hugged me tightly in the park....or when you scold me on your due dates.....😂😂😂😂(BTW you are completely allowed to do so....no question asked) and countless others memories that makes a human a human....like you have to have sorrow to experience joy, in order to laugh out loud you have to cry in silence....and you know one thing my precious pumpkin pie I cried once helplessly in a quiet dark room now God has shown me the light and the light is....YOU my baba the light is YOU! You know cupcake I still remembered the first date of ours in the cafe Bengaluru....my order came first then yours came but I ate the first bite and you have given the first bite of your ghee podi masala dosa...and I told you that baby I made a mistake and you be like "ye first time hai to chood rahi hun next time se maafi nahi.....🤣🤣🤣🤣🤣". Then the time we went to Lingaraj....you know I have never cried inside a temple like never but saw people weep with their lungs out and I was be like why like what's so special but you know that day after the puja and darshan I cried....I know you didn't notice but yeah on that day I wept....not in some sad mood but these are the happy tears....the tears of joy like I have never thought that like someone like me is also deserve love....never for a while, not for once I have thought that I a worthless man deserve love at all but you know kuchi kuchi you have proven me wrong and god wills in every argument I will be proven wrong "kyun ki tumse haar jaunga toh duniya se jeet jaunga" you know cupcake you always reminds me of that girl....you know that little girl in those TV advertisements where she is like naturally curious and playful when I see you the picture of that girl comes to my mind like when you got those.....what that called....yeah oxidised jhumkas and that new dress in prathamastami, I  don't know about anyone else but you are very simple like not complex at all like you feel happy you make everyone happy, you feel angry you scolds everyone around you......🤣🤣🤣🤣🤣🤣 (BTW you look very cute when you are angry) and God how can I forget when you are playing whit your bangles on your farewell day.....you know when I said you like 10 mins more please on your farewell day and you be like no no go home there is cold outside, it is getting dark and your health is also not good....but I was be like just 10 more mins you know why I was asking you to stay because I was looking at that little child.....a little girl I have ever wanted those cute little tantrums those excitement after getting a plushie, that good burp after eating matar paneer, I have always wanted that my always wanted that, you know that day when I dropped you on the bus stand, that was the most like what can I say happy-sad moment of my life.....like I was really happy that my silly little goose is now big and going to handle a big responsibility but inside there was a fear also....the fear of unknown like what will she eat, she is not careful for food, her first day of period is so bad how can she handle, what if someone is being mean to her in office, what if someone is going to stalk her and asks her out and like countless thoughts....but you know what all those thoughts vanished when you hugged me and kissed me like yeah there is a ray of hope also amidst of all those scary thoughts, I was so worried for those two days until you reached home, infact honestly speaking I miss you every day like those big tight hugs, those little kisses you give me while looking into my eyes, those head pats I give and little forehead kisses I give and those silly little walks while holding my hand, that chonky little tummy of yours and most importantly "me -- kuchi kuchi kn gote kahuna😁😙, you -- naa kahibini😤😤 me -- kn paain😁😁 you -- mo mana😤😤......God I miss that so much", baby you know one thing before you like I never liked shirts like literally speaking the white shirt I have is only for job interviews but trust me when I am saying this I am wearing those two shirts the check one and the violate....yeah violate I guess....anyways like those shirts alternatively and mama be like "tu khaali sei duita pindhiki jaa juade jauchu aau kichi pindhena🤣🤣🤣" You know what baby after getting you in my life like I got a whole family like I have always wanted a little sister and I got one...CHILD!!!😂😂😂, God bless her and two extremely cute brothers satya and jaleswar like I feel like a responsible big brother now like I have to feed and take care of my children😂😂😂😂......anyways what I am trying to tell you baby is that I know I am a mess like I overthink and make things complicated a lot like silly silly things....like that guy sends you that reel and I was be like why he is being so disrespectful to my baby girl and you be like "why are you making the things so complicated man I didn't even reacted to that message and all....like why so over reacting and you know what you are completely right...like we should keep distance from negative people and never let someone's negativity affect us". But you know what my precious baby I LOVE YOU!♥️🧿, I LOVE YOU so much like may someday I can let borrow you my eyes so that you can see you from my eyes....but anyways I want you to stay healthy happy and most importantly chonky.....😙😙 (hot wheels chaluanga), and baby I have a very little humble request please....like I promise you and you have my words like I will completely shut that voice in my silly head but baby when things go a little out of hands please be there to just give me a little reassurance....like I will see and be like "yeah there is my cupcake!!! my baby" only that much what I am asking baby nothing else and you know baby there are many things I want to do with you like wanted to feed you with my hands like big big bites you know, then to hold your aanchal while you are wearing sarees, clicking every candid of yours to see you whenever I want, then to buy you things while you throw tantrums like a little baby like you love ice-creams and I will be like "naaaaa!!!! jama nuha Thanda haba......😂😂♥️🧿", patting your head while you take a little nap on my lap, to star-gaze with you while resting on your lap..... Yeah I want to experience all the joys and sorrows and laughs and cries and many more things with you (OH, God!!!...me and my silly dreams😂😂😂😂). And at last I have a last wish like I don't have anyone to tell besides you and yes you can scold me for saying this......I genuinely.....like if God will grant me a last wish then my last wish would be to have the last meal of my life from your hands and let death carry me peacefully like an old friend but it has to carry me from your lap like I want my final resting place on your lap.......nothing more nothing less. So yeah that will be the very end of this letter from me to you my love....YOUR DOODLES🧿🧿.</p>
+                    <div class="dd-cup-sign" style="text-align:center;">ALL WAYS &amp; ALWAYS!!<br>GOD BLESS US!!</div>
+                  </div>
+                  <div class="dd-cup-cue">↕ scroll gently to read full letter</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Postcard 1 / 2 / 3 / 4 / 5 / 6 Deck Switcher -->
+        <div class="dd-deck-nav">
+          <div class="dd-deck-tabs" role="tablist" aria-label="Doodles postcards">
+            <button type="button" class="dd-deck-tab active" data-ddslide="0" role="tab" aria-selected="true">Nazm</button>
+            <button type="button" class="dd-deck-tab" data-ddslide="1" role="tab" aria-selected="false">Melodies</button>
+            <button type="button" class="dd-deck-tab" data-ddslide="2" role="tab" aria-selected="false">Notes</button>
+            <button type="button" class="dd-deck-tab" data-ddslide="3" role="tab" aria-selected="false">Our Dates</button>
+            <button type="button" class="dd-deck-tab" data-ddslide="4" role="tab" aria-selected="false">Good Bye</button>
+            <button type="button" class="dd-deck-tab" data-ddslide="5" role="tab" aria-selected="false">To Cupcake</button>
+          </div>
+          <span class="dd-deck-hint" id="ddDeckHint">3 shers · swipe card</span>
+        </div>
+
+        <!-- Contextual Item Bar for Postcard 1 (Shayari) -->
+        <div class="dd-nav-bar" id="ddShayariNav">
+          <div class="dd-tabs" id="ddTabs" role="tablist" aria-label="Shayaris">
+            <button type="button" class="dd-tab active" data-sher="0" role="tab" aria-selected="true"><span class="dd-tab-lbl">दीदार</span></button>
+            <button type="button" class="dd-tab" data-sher="1" role="tab" aria-selected="false"><span class="dd-tab-lbl">इबादत</span></button>
+            <button type="button" class="dd-tab" data-sher="2" role="tab" aria-selected="false"><span class="dd-tab-lbl">नशा</span></button>
+          </div>
+          <div class="dd-arrow-group">
+            <button type="button" class="dd-arr-btn" id="ddPrevSher" aria-label="Previous sher" title="Previous sher">‹</button>
+            <button type="button" class="dd-arr-btn" id="ddNextSher" aria-label="Next sher" title="Next sher">›</button>
+          </div>
+        </div>
+
+        <!-- Contextual Item Bar for Postcard 2 (Songs) -->
+        <div class="dd-nav-bar" id="ddSongNav" style="display:none">
+          <div class="dd-tabs" id="ddSongTabs" role="tablist" aria-label="Songs">
+            <button type="button" class="dd-tab active" data-song="0" role="tab" aria-selected="true">1</button>
+            <button type="button" class="dd-tab" data-song="1" role="tab" aria-selected="false">2</button>
+            <button type="button" class="dd-tab" data-song="2" role="tab" aria-selected="false">3</button>
+            <button type="button" class="dd-tab" data-song="3" role="tab" aria-selected="false">4</button>
+            <button type="button" class="dd-tab" data-song="4" role="tab" aria-selected="false">5</button>
+            <button type="button" class="dd-tab" data-song="5" role="tab" aria-selected="false">6</button>
+            <button type="button" class="dd-tab" data-song="6" role="tab" aria-selected="false">7</button>
+            <button type="button" class="dd-tab" data-song="7" role="tab" aria-selected="false">8</button>
+            <button type="button" class="dd-tab" data-song="8" role="tab" aria-selected="false">9</button>
+            <button type="button" class="dd-tab" data-song="9" role="tab" aria-selected="false">10</button>
+            <button type="button" class="dd-tab" data-song="10" role="tab" aria-selected="false">11</button>
+          </div>
+          <div class="dd-arrow-group">
+            <button type="button" class="dd-offline-pill" id="ddSaveAllOffline" title="Save all 11 songs for offline listening">↓ Offline 0/11</button>
+            <button type="button" class="dd-arr-btn" id="ddPrevSongBar" aria-label="Previous song" title="Previous song">‹</button>
+            <button type="button" class="dd-arr-btn" id="ddNextSongBar" aria-label="Next song" title="Next song">›</button>
+          </div>
+          <div class="dd-miss-note">“If you ever miss me, listen to these songs — they will remind you that my heart and spirit are always with you, no matter what 🧿♥️”</div>
+        </div>
+
+        <!-- Contextual Item Bar for Postcard 3 (5 Small Letters) -->
+        <div class="dd-nav-bar" id="ddLetterNav" style="display:none">
+          <div class="dd-tabs" id="ddLetterTabs" role="tablist" aria-label="Small letters">
+            <button type="button" class="dd-tab active" data-letter="0" role="tab" aria-selected="true">Courage</button>
+            <button type="button" class="dd-tab" data-letter="1" role="tab" aria-selected="false">Patience</button>
+            <button type="button" class="dd-tab" data-letter="2" role="tab" aria-selected="false">Love</button>
+            <button type="button" class="dd-tab" data-letter="3" role="tab" aria-selected="false">Humility</button>
+            <button type="button" class="dd-tab" data-letter="4" role="tab" aria-selected="false">Gratitude</button>
+          </div>
+          <div class="dd-arrow-group">
+            <button type="button" class="dd-arr-btn" id="ddPrevLetter" aria-label="Previous letter" title="Previous letter">‹</button>
+            <button type="button" class="dd-arr-btn" id="ddNextLetter" aria-label="Next letter" title="Next letter">›</button>
+          </div>
+        </div>
+
+        <!-- Contextual Chapter Bar for Postcard 4 (Our Dates) -->
+        <div class="dd-nav-bar" id="ddDateNav" style="display:none">
+          <div class="dd-tabs" id="ddDateTabs" role="tablist" aria-label="Date chapters">
+            <button type="button" class="dd-tab active" data-datescene="0" role="tab" aria-selected="true">Coffee &amp; Roses</button>
+            <button type="button" class="dd-tab" data-datescene="4" role="tab" aria-selected="false">Shiva's Grace</button>
+            <button type="button" class="dd-tab" data-datescene="5" role="tab" aria-selected="false">Divine Jhumkas</button>
+            <button type="button" class="dd-tab" data-datescene="7" role="tab" aria-selected="false">Regalia Evening</button>
+          </div>
+          <div class="dd-arrow-group">
+            <button type="button" class="dd-arr-btn" id="ddPrevDateBar" aria-label="Previous date scene" title="Previous scene">‹</button>
+            <button type="button" class="dd-arr-btn" id="ddNextDateBar" aria-label="Next date scene" title="Next scene">›</button>
+          </div>
+        </div>
+
+        <button type="button" class="pc-btn ab-pc-toggle" id="ddFoldBtn">Fold / Unfold Postcard ↻</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3D Gallery Modal -->
+<div id="galleryBackdrop" class="x3d-backdrop" role="dialog" aria-modal="true" aria-label="Gallery">
+  <div id="galleryCard" class="x3d-card">
+    <div class="mp-head">
+      <div class="x3d-head-left"><button type="button" class="x3d-back-btn" data-back-menu="galClose" aria-label="Back to menu" title="Back to Menu"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button><span class="mp-brand">✦ Keepsake Gallery</span></div>
+      <button class="mp-icon-btn" id="galClose" aria-label="Close gallery">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"/>
+          <line x1="18" y1="6" x2="6" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="gal-upload-bar">
+      <span class="pc-hero-sub" style="margin:0">Saved locally on this device</span>
+      <button type="button" class="pc-btn" id="galAddBtn">+ Add Photo</button>
+      <input type="file" id="galFileInput" accept="image/*" multiple hidden>
+    </div>
+    <div class="gal-grid" id="galGrid" style="margin-top:10px"></div>
+  </div>
+</div>
+
+
+<!-- 3D Photo Album Book Modal ("A Moment to Remember" · Red Hardcover + Bookbinding + Cream Satin Ribbon Unthreading) -->
+<div id="albumBackdrop" class="x3d-backdrop" role="dialog" aria-modal="true" aria-label="A Moment to Remember">
+  <div id="albumCard" class="x3d-card">
+    <div class="mp-head">
+      <div class="x3d-head-left"><button type="button" class="x3d-back-btn" data-back-menu="albClose" aria-label="Back to menu" title="Back to Menu"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button><span class="mp-brand">✦ A Moment to Remember</span></div>
+      <button type="button" class="mp-icon-btn" id="albClose" aria-label="Close album">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"/>
+          <line x1="18" y1="6" x2="6" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="alb-top-bar">
+      <span class="alb-count-pill" id="albCountPill">0 / 10,000 photos</span>
+      <button type="button" id="albRetieBtn" title="Tie ribbon and close album">
+        <span class="alb-tie-ico" aria-hidden="true">🎀</span>
+        <span class="alb-tie-lbl">Tie</span>
+      </button>
+      <input type="file" id="albFileInput" accept="image/*" multiple hidden>
+    </div>
+
+    <div class="alb-book-wrap">
+      <div class="alb-book" id="albBook">
+        <!-- Embossed Leather Bookbinding Spine -->
+        <div class="alb-spine" aria-hidden="true"></div>
+
+        <!-- Stationary Cream Parchment Page Underneath -->
+        <div class="alb-sheet" id="albBaseSheet">
+          <div class="alb-bg-sym" aria-hidden="true">
+            <svg viewBox="0 0 220 310" fill="none" stroke="#63151f" stroke-linecap="round">
+              <circle cx="110" cy="155" r="74" stroke-width="1" opacity=".36"/>
+              <circle cx="110" cy="155" r="56" stroke-width=".9" stroke-dasharray="2 6" opacity=".48"/>
+              <ellipse cx="110" cy="155" rx="74" ry="26" stroke-width="1" opacity=".4" transform="rotate(-24 110 155)"/>
+              <ellipse cx="110" cy="155" rx="74" ry="26" stroke-width="1" opacity=".4" transform="rotate(24 110 155)"/>
+              <polygon points="110,98 148,155 110,212 72,155" stroke-width="1.25" opacity=".76"/>
+              <polygon points="110,122 132,155 110,188 88,155" stroke-width=".9" opacity=".45"/>
+              <circle cx="110" cy="155" r="4" fill="#63151f" opacity=".5"/>
+            </svg>
+          </div>
+          <div class="alb-book-border"></div>
+          <div class="alb-safe-inner" id="albPage"></div>
+        </div>
+
+        <!-- Dynamic Cast Shadow during Page Turn -->
+        <div class="alb-turn-shadow" id="albTurnShadow" aria-hidden="true"></div>
+
+        <!-- Physical 3D Hinged Turning Page Leaf -->
+        <div class="alb-page-leaf" id="albPageLeaf" aria-hidden="true">
+          <div class="alb-leaf-face alb-leaf-front">
+            <div class="alb-bg-sym">
+              <svg viewBox="0 0 220 310" fill="none" stroke="#63151f" stroke-linecap="round">
+                <circle cx="110" cy="155" r="74" stroke-width="1" opacity=".34"/>
+                <circle cx="110" cy="155" r="56" stroke-width=".9" stroke-dasharray="2 6" opacity=".46"/>
+                <ellipse cx="110" cy="155" rx="74" ry="26" stroke-width="1" opacity=".38" transform="rotate(-24 110 155)"/>
+                <ellipse cx="110" cy="155" rx="74" ry="26" stroke-width="1" opacity=".38" transform="rotate(24 110 155)"/>
+                <polygon points="110,98 148,155 110,212 72,155" stroke-width="1.25" opacity=".72"/>
+              </svg>
+            </div>
+            <div class="alb-book-border"></div>
+            <div class="alb-safe-inner" id="albLeafContent"></div>
+          </div>
+          <div class="alb-leaf-face alb-leaf-back"></div>
+        </div>
+
+        <!-- Red Hardcover Board + Unthreading Cream Satin Ribbon -->
+        <div class="alb-cover-leaf" id="albCoverLeaf" role="button" tabindex="0" aria-label="Untie cream ribbon to open A Moment to Remember">
+          <div class="alb-cover-front">
+            <div class="alb-cover-sym" aria-hidden="true">
+              <svg viewBox="0 0 220 310" fill="none" stroke="#f9ebd2" stroke-linecap="round">
+                <circle cx="110" cy="155" r="74" stroke-width="1" opacity=".45"/>
+                <circle cx="110" cy="155" r="56" stroke-width=".9" stroke-dasharray="2 6" opacity=".55"/>
+                <ellipse cx="110" cy="155" rx="74" ry="26" stroke-width="1" opacity=".42" transform="rotate(-24 110 155)"/>
+                <ellipse cx="110" cy="155" rx="74" ry="26" stroke-width="1" opacity=".42" transform="rotate(24 110 155)"/>
+                <polygon points="110,98 148,155 110,212 72,155" stroke-width="1.2" opacity=".78"/>
+              </svg>
+            </div>
+            <div class="alb-cover-border"></div>
+            <div class="alb-cover-content">
+              <div class="alb-red-head">
+                <div class="alb-red-top">✦ OUR MEMORIES ✦</div>
+                <div class="alb-red-sign">~ cupcake &amp; doodles ♥️♥️🧿🧿</div>
+                <div class="alb-red-sub">Keepsafe Album</div>
+              </div>
+              <div class="alb-red-center">
+                <div class="alb-red-heading">A Moment to Remember</div>
+                <div class="alb-red-rule"></div>
+              </div>
+              <div class="alb-red-hint">tap or pull cream ribbon to open ✦</div>
+            </div>
+            <canvas id="albRibbonCanvas"></canvas>
+          </div>
+          <div class="alb-cover-back"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alb-nav">
+      <button type="button" class="alb-nav-btn" id="albPrevBtn" disabled>‹ Prev</button>
+      <span class="alb-page-ind" id="albPageInd" title="Tap to jump to a page"></span>
+      <button type="button" class="alb-nav-btn" id="albNextBtn" disabled>Next ›</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3D Games Modal -->
+<div id="gamesBackdrop" class="x3d-backdrop" role="dialog" aria-modal="true" aria-label="Games">
+  <div id="gamesCard" class="x3d-card">
+    <div class="mp-head">
+      <div class="x3d-head-left"><button type="button" class="x3d-back-btn" data-back-menu="gmClose" aria-label="Back to menu" title="Back to Menu"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button><span class="mp-brand">✦ Sanctuary Games</span></div>
+      <button class="mp-icon-btn" id="gmClose" aria-label="Close games">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"/>
+          <line x1="18" y1="6" x2="6" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="gm-tabs">
+      <button type="button" class="gm-tab active" data-gm="match">Match</button>
+      <button type="button" class="gm-tab" data-gm="oracle">Oracle</button>
+      <button type="button" class="gm-tab" data-gm="trivia">Us Trivia</button>
+      <button type="button" class="gm-tab" data-gm="kiss">Kiss Meter</button>
+      <button type="button" class="gm-tab" data-gm="guess">Guess Prize</button>
+      <button type="button" class="gm-tab" data-gm="hearts">Catch Hearts</button>
+      <button type="button" class="gm-tab" data-gm="coupon">Love Coupon</button>
+      <button type="button" class="gm-tab" data-gm="stars">Constellations</button>
+      <button type="button" class="gm-tab" data-gm="bubbles">Bubble Calm</button>
+      <button type="button" class="gm-tab" data-gm="jigsaw">Jigsaw</button>
+      <button type="button" class="gm-tab" data-gm="jar">Love Jar</button>
+      <button type="button" class="gm-tab" data-gm="ttt">Tic-Tac-Toe</button>
+      <button type="button" class="gm-tab" data-gm="ludo">Ludo</button>
+      <button type="button" class="gm-tab" data-gm="snl">Snake &amp; Ladder</button>
+      <button type="button" class="gm-tab" data-gm="uno">UNO</button>
+      <button type="button" class="gm-tab" data-gm="snake">Snake</button>
+    </div>
+    <div id="gmMatchPanel">
+      <div class="gm-status">
+        <span id="gmMoves">Moves: 0</span>
+        <button type="button" class="pc-btn" id="gmResetBtn" style="height:26px;padding:0 10px;font-size:12px;">Restart</button>
+      </div>
+      <div class="gm-pairs" id="gmPairs"></div>
+    </div>
+    <div id="gmOraclePanel" style="display:none">
+      <div class="gm-note-box">
+        <div class="gm-note-q">✦ Tap for a secret note ✦</div>
+        <div class="gm-note-a" id="gmOracleText">“Wherever you are today, my heart is already there waiting for you.”</div>
+        <button type="button" class="pc-btn" id="gmOracleBtn" style="margin-top:10px">Draw Another Note</button>
+      </div>
+    </div>
+    <div id="gmTriviaPanel" style="display:none">
+      <div class="gm-note-box">
+        <div class="gm-status" style="margin-bottom:6px">
+          <span id="gmTriviaScore">Score: 0 / 4</span>
+          <span id="gmTriviaQNum">Q1</span>
+        </div>
+        <div class="gm-quiz-q" id="gmTriviaQ"></div>
+        <div class="gm-opts" id="gmTriviaOpts"></div>
+        <div class="gm-egg-pill" id="gmTriviaFb">Pick an answer to unlock a sweet memory.</div>
+      </div>
+    </div>
+    <div id="gmKissPanel" style="display:none">
+      <div class="gm-note-box">
+        <div class="gm-note-q">✦ Cupcake &amp; Doodles Kiss Meter ✦</div>
+        <div class="gm-note-a" id="gmKissStatus">“Say something!” → “noooooo i will not say!” → “meri marzi.....hmmmmmmpppphhh”</div>
+        <div class="gm-meter-bar"><div class="gm-meter-fill" id="gmKissFill"></div></div>
+        <button type="button" class="gm-kiss-btn" id="gmKissBtn">Send “I Love You” 😙😙</button>
+        <div class="gm-egg-pill" id="gmKissCounter">Kisses collected: 0 · Secret eggs found: <span id="gmEggCount">0</span>/3</div>
+      </div>
+    </div>
+    <div id="gmGuessPanel" style="display:none">
+      <div class="gm-guess-box">
+        <div class="gm-note-q">✦ Guess to Unlock Hidden Gallery Pictures ✦</div>
+        <div class="gm-guess-clue" id="gmGuessClue">Loading clue…</div>
+        <div class="gm-guess-grid" id="gmGuessOpts"></div>
+        <div class="gm-prize-status" id="gmGuessStatus">Unlocked: 0 / 5 prizes</div>
+      </div>
+    </div>
+
+    <!-- 1. Catch the Falling Hearts -->
+    <div id="gmHeartsPanel" style="display:none">
+      <div class="gm-status">
+        <span id="gmHeartsScore">Score: 0 · Best: 0</span>
+        <span id="gmHeartsTime">30s</span>
+      </div>
+      <div class="gm-canvas-wrap">
+        <canvas id="gmHeartsCanvas" class="gm-canvas"></canvas>
+      </div>
+      <div class="gm-status" style="margin-top:8px;margin-bottom:0">
+        <span style="font-size:12.5px;font-style:italic;opacity:.8">Slide or tap to catch cream hearts</span>
+        <button type="button" class="pc-btn" id="gmHeartsStart" style="height:28px;padding:0 12px;font-size:12.5px;">Start</button>
+      </div>
+    </div>
+
+    <!-- 2. Scratch-Off Love Coupon -->
+    <div id="gmCouponPanel" style="display:none">
+      <div class="gm-scratch-wrap">
+        <div class="gm-scratch-prize">
+          <div class="gm-scratch-tag">✦ LOVE COUPON · REDEEM ANYTIME ✦</div>
+          <div class="gm-scratch-title" id="gmCouponTitle">Unlimited Warm Hugs</div>
+          <div class="gm-scratch-sub" id="gmCouponSub">Good for endless cuddles &amp; forehead kisses 🧿♥️</div>
+        </div>
+        <canvas id="gmScratchCanvas"></canvas>
+      </div>
+      <div class="gm-status" style="margin-top:8px;margin-bottom:0">
+        <span id="gmCouponHint" style="font-size:12.5px;font-style:italic;opacity:.82">Rub the gold foil to reveal ✦</span>
+        <button type="button" class="pc-btn" id="gmCouponNext" style="height:28px;padding:0 12px;font-size:12.5px;">New Coupon ↻</button>
+      </div>
+    </div>
+
+    <!-- 3. Constellation Connect -->
+    <div id="gmStarsPanel" style="display:none">
+      <div class="gm-status">
+        <span id="gmStarsName">✦ Our Heart</span>
+        <button type="button" class="pc-btn" id="gmStarsNext" style="height:26px;padding:0 10px;font-size:12px;">Next Sky ✦</button>
+      </div>
+      <div class="gm-canvas-wrap">
+        <canvas id="gmStarsCanvas" class="gm-canvas"></canvas>
+      </div>
+      <div class="gm-egg-pill" id="gmStarsMsg">Tap the glowing stars in order (1 → 2 → 3…) to connect the sky.</div>
+    </div>
+
+    <!-- 4. Bubble Pop Calm -->
+    <div id="gmBubblePanel" style="display:none">
+      <div class="gm-status">
+        <span id="gmBubbleCount">Popped: 0 · Breathe easy ✦</span>
+        <button type="button" class="pc-btn" id="gmBubbleReset" style="height:26px;padding:0 10px;font-size:12px;">Reset</button>
+      </div>
+      <div class="gm-canvas-wrap">
+        <canvas id="gmBubbleCanvas" class="gm-canvas"></canvas>
+      </div>
+    </div>
+
+    <!-- 6. Memory Jigsaw -->
+    <div id="gmJigsawPanel" style="display:none">
+      <div class="gm-status">
+        <span id="gmJigMoves">Moves: 0</span>
+        <div style="display:flex;gap:5px">
+          <button type="button" class="pc-btn" id="gmJigNextPic" style="height:26px;padding:0 9px;font-size:12px;">Photo ↻</button>
+          <button type="button" class="pc-btn" id="gmJigShuffle" style="height:26px;padding:0 9px;font-size:12px;">Shuffle</button>
+        </div>
+      </div>
+      <div class="gm-jigsaw-grid" id="gmJigGrid"></div>
+      <div class="gm-egg-pill" id="gmJigMsg">Tap a tile beside the open space to slide it into place.</div>
+    </div>
+
+    <!-- 7. Love Jar -->
+    <div id="gmJarPanel" style="display:none">
+      <div class="gm-note-box gm-jar-stage">
+        <div class="gm-note-q">✦ Tap the Jar to Pull a Folded Note ✦</div>
+        <button type="button" class="gm-jar-btn" id="gmJarBtn" aria-label="Pull a note from the Love Jar">
+          <svg width="86" height="96" viewBox="0 0 90 100" fill="none" stroke="#f9ebd2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="26" y="10" width="38" height="9" rx="3"/>
+            <path d="M30 19 L30 26 Q18 32 18 46 L18 82 Q18 92 28 92 L62 92 Q72 92 72 82 L72 46 Q72 32 60 26 L60 19"/>
+            <path d="M27 76 L37 68 L44 74 L34 82 Z" fill="rgba(255,232,190,0.22)"/>
+            <path d="M46 78 L58 70 L64 77 L52 85 Z" fill="rgba(255,196,214,0.28)"/>
+            <path d="M34 62 L48 56 L53 64 L39 70 Z" fill="rgba(255,248,235,0.24)"/>
+            <path d="M45 40 C45 36, 39 36, 39 40 C39 44, 45 48, 45 48 C45 48, 51 44, 51 40 C51 36, 45 36, 45 40 Z" fill="#ffd6df" stroke="none"/>
+          </svg>
+        </button>
+        <div class="gm-jar-note" id="gmJarNote">“Tap the jar whenever you want a little pocket of warmth 🧿♥️”</div>
+        <div class="gm-status" style="width:100%;margin:0">
+          <span id="gmJarCount" style="font-size:12.5px;opacity:.75">Notes pulled: 0</span>
+          <button type="button" class="pc-btn" id="gmJarPullBtn" style="height:28px;padding:0 12px;font-size:12.5px;">Pull Note ✦</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. Tic-Tac-Toe -->
+    <div id="gmTttPanel" style="display:none">
+      <div class="gm-status">
+        <span id="gmTttScore">♥️ 0 · 🧿 0</span>
+        <div style="display:flex;gap:5px">
+          <button type="button" class="pc-btn" id="gmTttMode" style="height:26px;padding:0 9px;font-size:12px;">vs Doodles</button>
+          <button type="button" class="pc-btn" id="gmTttReset" style="height:26px;padding:0 9px;font-size:12px;">Restart</button>
+        </div>
+      </div>
+      <div class="gm-ttt-grid" id="gmTttGrid"></div>
+      <div class="gm-egg-pill" id="gmTttStatus">Your turn (♥️)</div>
+    </div>
+
+    <!-- 9. Ludo (Double 2P & 3P/4P Pass-and-Play Multiplayer on Mobile + vs Bot) -->
+    <div id="gmLudoPanel" style="display:none">
+      <div class="gm-mp-bar">
+        <div class="gm-mp-modes" id="gmLudoModes">
+          <button type="button" class="gm-mp-btn active" data-lm="2p">2P Double</button>
+          <button type="button" class="gm-mp-btn" data-lm="3p">3P</button>
+          <button type="button" class="gm-mp-btn" data-lm="4p">4P</button>
+          <button type="button" class="gm-mp-btn" data-lm="bot">vs Bot</button>
+        </div>
+        <button type="button" class="pc-btn" id="gmLudoReset" style="height:26px;padding:0 10px;font-size:12px;">Restart</button>
+      </div>
+      <div class="gm-board-wrap">
+        <canvas id="gmLudoCanvas" class="gm-board-canvas"></canvas>
+      </div>
+      <div class="gm-players-row" id="gmLudoPlayers"></div>
+      <div class="gm-dice-bar">
+        <div class="gm-dice-info">
+          <div class="gm-dice-turn" id="gmLudoTurn">Rose's Turn</div>
+          <div class="gm-dice-msg" id="gmLudoMsg">Tap the dice to roll ✦</div>
+        </div>
+        <button type="button" class="gm-dice-btn" id="gmLudoDice" aria-label="Roll Ludo dice"></button>
+      </div>
+    </div>
+
+    <!-- 10. Snake & Ladder (Double 2P & 3P/4P Pass-and-Play Multiplayer on Mobile + vs Bot) -->
+    <div id="gmSnlPanel" style="display:none">
+      <div class="gm-mp-bar">
+        <div class="gm-mp-modes" id="gmSnlModes">
+          <button type="button" class="gm-mp-btn active" data-sm="2p">2P Double</button>
+          <button type="button" class="gm-mp-btn" data-sm="3p">3P</button>
+          <button type="button" class="gm-mp-btn" data-sm="4p">4P</button>
+          <button type="button" class="gm-mp-btn" data-sm="bot">vs Bot</button>
+        </div>
+        <button type="button" class="pc-btn" id="gmSnlReset" style="height:26px;padding:0 10px;font-size:12px;">Restart</button>
+      </div>
+      <div class="gm-board-wrap">
+        <canvas id="gmSnlCanvas" class="gm-board-canvas"></canvas>
+      </div>
+      <div class="gm-players-row" id="gmSnlPlayers"></div>
+      <div class="gm-dice-bar">
+        <div class="gm-dice-info">
+          <div class="gm-dice-turn" id="gmSnlTurn">Rose's Turn</div>
+          <div class="gm-dice-msg" id="gmSnlMsg">Tap the dice to roll ✦</div>
+        </div>
+        <button type="button" class="gm-dice-btn" id="gmSnlDice" aria-label="Roll Snake and Ladder dice"></button>
+      </div>
+    </div>
+
+    <!-- 11. UNO (Single Player Cupcake vs 1 to 6 Computer Bots) -->
+    <div id="gmUnoPanel" style="display:none">
+      <div class="gm-mp-bar">
+        <div class="gm-mp-modes" id="gmUnoModes">
+          <button type="button" class="gm-mp-btn" data-bots="1">1 Bot</button>
+          <button type="button" class="gm-mp-btn" data-bots="2">2 Bots</button>
+          <button type="button" class="gm-mp-btn active" data-bots="3">3 Bots</button>
+          <button type="button" class="gm-mp-btn" data-bots="4">4 Bots</button>
+          <button type="button" class="gm-mp-btn" data-bots="5">5 Bots</button>
+          <button type="button" class="gm-mp-btn" data-bots="6">6 Bots</button>
+        </div>
+        <button type="button" class="pc-btn" id="gmUnoReset" style="height:26px;padding:0 10px;font-size:12px;">New Deal</button>
+      </div>
+
+      <div class="uno-bots" id="gmUnoBots"></div>
+
+      <div class="uno-table">
+        <div class="uno-table-top">
+          <span class="uno-pill" id="gmUnoDir">↻ Clockwise</span>
+          <span class="uno-pill" id="gmUnoColorPill"><span class="uno-color-dot red" id="gmUnoColorDot"></span><span id="gmUnoColorTxt">Red</span></span>
+          <span class="uno-pill" id="gmUnoWinsPill">Wins: 0</span>
+        </div>
+
+        <div class="uno-piles">
+          <div class="uno-pile-col">
+            <button type="button" class="uno-card lg back" id="gmUnoDrawPile" aria-label="Draw card from UNO deck">
+              <span class="uno-back-logo">UNO</span>
+            </button>
+            <span class="uno-pile-lbl" id="gmUnoDeckCount">Deck · 0</span>
+          </div>
+          <div class="uno-pile-col">
+            <div id="gmUnoDiscard"></div>
+            <span class="uno-pile-lbl">Discard</span>
+          </div>
+        </div>
+
+        <div class="uno-overlay" id="gmUnoWildPicker">
+          <div class="uno-ov-title">Choose Wild Color ✦</div>
+          <div class="uno-wild-grid">
+            <button type="button" class="uno-wild-choice red" data-wc="red">Red</button>
+            <button type="button" class="uno-wild-choice blue" data-wc="blue">Blue</button>
+            <button type="button" class="uno-wild-choice green" data-wc="green">Green</button>
+            <button type="button" class="uno-wild-choice yellow" data-wc="yellow">Yellow</button>
+          </div>
+        </div>
+
+        <div class="uno-overlay" id="gmUnoWinOverlay">
+          <div class="uno-ov-title" id="gmUnoWinTitle">Cupcake Wins! 🧿♥️</div>
+          <div class="uno-ov-sub" id="gmUnoWinSub">Round complete</div>
+          <button type="button" class="uno-btn gold" id="gmUnoPlayAgain">Play Again</button>
+        </div>
+      </div>
+
+      <div class="uno-status-bar">
+        <span class="uno-turn-lbl" id="gmUnoTurn">Your Turn</span>
+        <span class="uno-msg-lbl" id="gmUnoMsg">Match color, number, or play a Wild ✦</span>
+      </div>
+
+      <div class="uno-hand-head">
+        <span class="uno-hand-title" id="gmUnoHandTitle">Your Hand (7)</span>
+        <div class="uno-actions">
+          <button type="button" class="uno-btn catch" id="gmUnoCatchBtn" style="display:none">Catch UNO! (+2)</button>
+          <button type="button" class="uno-btn" id="gmUnoCallBtn">UNO!</button>
+          <button type="button" class="uno-btn gold" id="gmUnoActionBtn">Draw</button>
+        </div>
+      </div>
+
+      <div class="uno-hand-wrap" id="gmUnoHandWrap">
+        <div class="uno-hand" id="gmUnoHand"></div>
+      </div>
+    </div>
+
+    <!-- 12. Classic Nokia 3310 Snake II -->
+    <div id="gmSnakePanel" style="display:none">
+      <div class="nk-top-bar">
+        <div class="nk-seg-group" id="gmSnakeModeWrap" role="group" aria-label="Wall mode">
+          <button type="button" class="nk-seg-btn active" data-smode="box">Box Walls</button>
+          <button type="button" class="nk-seg-btn" data-smode="wrap">No Walls</button>
+        </div>
+        <div class="nk-seg-group" id="gmSnakeSpeedWrap" role="group" aria-label="Snake speed">
+          <button type="button" class="nk-seg-btn" data-sspeed="0">Slow</button>
+          <button type="button" class="nk-seg-btn active" data-sspeed="1">Classic</button>
+          <button type="button" class="nk-seg-btn" data-sspeed="2">Fast</button>
+        </div>
+      </div>
+
+      <div class="nk-phone">
+        <div class="nk-speaker" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="nk-brand">NOKIA · 3310</div>
+
+        <div class="nk-screen-bezel">
+          <div class="nk-lcd-wrap">
+            <div class="nk-lcd-hud">
+              <span id="gmSnakeScore">0000</span>
+              <span class="nk-lcd-bonus" id="gmSnakeBonusHud">
+                <span>★</span>
+                <span class="nk-lcd-bbar"><span class="nk-lcd-bfill" id="gmSnakeBonusFill"></span></span>
+              </span>
+              <span id="gmSnakeBest">HI 0000</span>
+            </div>
+            <canvas id="gmSnakeCanvas" aria-label="Classic Nokia Snake game screen"></canvas>
+          </div>
+        </div>
+
+        <div class="nk-softkeys">
+          <button type="button" class="nk-soft-btn primary" id="gmSnakePlayBtn">▶ Play</button>
+          <button type="button" class="nk-soft-btn" id="gmSnakeResetBtn">↻ Reset</button>
+          <button type="button" class="nk-soft-btn" id="gmSnakeMuteBtn" aria-label="Toggle retro Nokia beep sound">🔊</button>
+        </div>
+
+        <div class="nk-dpad" aria-label="Nokia keypad direction controls">
+          <button type="button" class="nk-key nk-key-up" data-sdir="up" aria-label="Up"><span class="nk-num">2</span>▲</button>
+          <button type="button" class="nk-key nk-key-left" data-sdir="left" aria-label="Left"><span class="nk-num">4</span>◄</button>
+          <button type="button" class="nk-key nk-center nk-key-mid" id="gmSnakeMidBtn" aria-label="Play or Pause">OK</button>
+          <button type="button" class="nk-key nk-key-right" data-sdir="right" aria-label="Right"><span class="nk-num">6</span>►</button>
+          <button type="button" class="nk-key nk-key-down" data-sdir="down" aria-label="Down"><span class="nk-num">8</span>▼</button>
+        </div>
+      </div>
+
+      <div class="nk-hint">Swipe LCD, use keypad (2/4/6/8), or Arrow / WASD keys ✦</div>
+    </div>
+  </div>
+</div>
+
+<div id="galLightbox" class="gal-lightbox">
+  <div>
+    <img id="galLbImg" src="" alt="">
+    <div class="gal-lb-bar">
+      <span id="galLbCap"></span>
+      <button type="button" class="pc-btn" id="galLbClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="ytHost" style="position:fixed;left:-9999px;top:-9999px;width:240px;height:240px;opacity:0;pointer-events:none" aria-hidden="true"></div>
+<input type="file" id="mpFileInput" accept="audio/*" multiple hidden>
+<div id="valNoteBackdrop" role="dialog" aria-modal="true" aria-label="Valentine's Week Note">
+  <div id="valNoteCard">
+    <div class="vn-head">
+      <span class="vn-kicker" id="vnKicker">✦ 7TH FEBRUARY · DAY 1 OF 8</span>
+      <button type="button" class="vn-close" id="vnClose" aria-label="Close note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+    </div>
+    <div class="vn-hero">
+      <div class="vn-emoji" id="vnEmoji">🌹</div>
+      <div class="vn-heading" id="vnHeading">Rose Day</div>
+      <div class="vn-subtitle" id="vnSubtitle">A quiet bloom for my favorite person</div>
+      <div class="vn-rule"></div>
+      <div class="vn-body" id="vnBody"></div>
+      <div class="vn-sign" id="vnSign">forever yours, doodles 🧿♥️</div>
+    </div>
+    <div class="vn-chips-lbl">Switch Valentine's Week Theme &amp; Note</div>
+    <div class="vn-chips" id="vnChips"></div>
+    <div class="vn-foot">
+      <button type="button" class="vn-foot-btn" id="vnLiveBtn">Return to Live Home</button>
+      <button type="button" class="vn-foot-btn primary" id="vnWatchBtn">Watch Drone Show ✦</button>
+    </div>
+  </div>
+</div>
+<div id="miniToast" role="status" aria-live="polite"></div>
+<div id="notifPopBanner" role="alert" aria-live="assertive">
+  <div class="np-row">
+    <div class="np-icon-wrap" id="npIconWrap">
+      <img src="./icon-192.png" alt="" onerror="this.remove();this.parentNode.textContent='🧿';">
+    </div>
+    <div class="np-content">
+      <div class="np-meta">
+        <span class="np-app">Cupcake &amp; Doodles</span>
+        <span class="np-time" id="npTime">now</span>
+      </div>
+      <div class="np-title" id="npTitle"></div>
+      <div class="np-body" id="npBody"></div>
+    </div>
+    <button type="button" class="np-close" id="npClose" aria-label="Dismiss notification">✕</button>
+  </div>
+  <div class="np-bar"><div class="np-bar-fill" id="npBarFill"></div></div>
+</div>
+
+<div id="notifPermBackdrop" role="dialog" aria-modal="true" aria-label="Enable mobile notifications">
+  <div id="notifPermCard">
+    <div class="nperm-badge">🔔</div>
+    <div class="nperm-title">Enable Pop-Up Notifications?</div>
+    <div class="nperm-desc">Get gentle mobile pop-ups for your 3-day period cycle (and the day before), daily morning notes, set alarms, Monday holidays, birthday &amp; our anniversaries.</div>
+    <div class="nperm-actions">
+      <button type="button" class="nperm-btn later" id="npermLater">Not Now</button>
+      <button type="button" class="nperm-btn allow" id="npermAllow">Allow Pop-Ups</button>
+    </div>
+  </div>
+</div>
+
+<button id="replay" aria-label="Replay">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+    <path d="M3 3v5h5"/>
+  </svg>
+</button>
+
+<button id="env" aria-label="Open">
+  <i id="stage"><b id="note"></b></i>
+  <canvas id="envFx"></canvas>
+  <span id="cue" aria-hidden="true"><svg class="cue-gemini" viewBox="0 0 24 24" fill="none"><defs><radialGradient id="cueGemGrad" cx="42%" cy="38%" r="65%"><stop offset="0%" stop-color="#ffffff"/><stop offset="48%" stop-color="#fff4db"/><stop offset="100%" stop-color="#e3be7a"/></radialGradient></defs><path d="M12 1.2 Q12 12 22.8 12 Q12 12 12 22.8 Q12 12 1.2 12 Q12 12 12 1.2 Z" fill="url(#cueGemGrad)" stroke="#5a121b" stroke-width=".65" stroke-linejoin="round"/></svg></span>
+  <span id="envMiniCard" role="button" tabindex="0" aria-label="Postcard animation — tap to switch scene">
+    <span class="emc-border" aria-hidden="true"></span>
+    <canvas id="envMiniCanvas" aria-hidden="true"></canvas>
+  </span>
+  <span id="sig" role="button" tabindex="0" aria-label="Tap to switch between cupcake &amp; doodles and virgo &amp; cancer">cupcake &amp; doodles</span>
+  <span id="noteHint">swipe postcard for morning note<br>tap outside to enter ✦</span>
+</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Embedded Offline Audio (5 Doodles Songs · Decoded Lazily On-Demand) -->
+
+<script src="script.js"></script>
+</body>
+</html>
